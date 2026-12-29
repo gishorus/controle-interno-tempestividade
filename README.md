@@ -1,8 +1,12 @@
 # Controle interno e prestação de contas tempestiva nos municípios brasileiros
 
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0006--3594--920X-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0006-3594-920X)
+[![R](https://img.shields.io/badge/R-4.6.1-276DC3?logo=r&logoColor=white)](https://www.r-project.org/)
+[![RStudio](https://img.shields.io/badge/RStudio-IDE-75AADB)](https://posit.co/products/open-source/rstudio/)
+
 Dados e código do trabalho *A estrutura de controle interno se converte em prestação de contas tempestiva? Evidências dos municípios brasileiros* (Especialização em Auditoria e Controle Interno, Universidade Estadual do Ceará).
 
-**Autor:** Jeancarlos da Silva Soares ([ORCID](https://orcid.org/0009-0006-3594-920X))
+**Autor:** Jeancarlos da Silva Soares  
 **Orientador:** Prof. Me. Messias Elmiro Gomes Loiola de Oliveira
 
 ## Conteúdo
