@@ -1,0 +1,13 @@
+dados/brutos/*
+!dados/brutos/LEIAME.md
+!dados/brutos/SHA256SUMS
+resultados/*
+!resultados/tab_*.tex
+!resultados/figura1.pdf
+!resultados/robustez.txt
+!resultados/numeros_do_texto.csv
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+.DS_Store

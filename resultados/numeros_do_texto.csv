@@ -1,0 +1,409 @@
+id,secao,afirmacao,valor,unidade,formatado,codigo
+univ.total,3.1,universo de municípios brasileiros,5570,"",5.570,nrow(m0)
+univ.sem_munic,3.3,sem o bloco de controle interno na MUNIC 2024,21,"",21,sum(is.na(m0$ici))
+univ.sem_finbra,3.3,com MUNIC mas sem receita de 2025 no Finbra,71,"",71,sum(!is.na(m0$ici) & !ok(log(m0$rec_pc)))
+univ.sem_autonomia,3.3,receita declarada sem autonomia fiscal calculável,2,"",2,sum(!is.na(m0$ici) & ok(log(m0$rec_pc)) & !(ok(m0$autonomia_fiscal) &      ok(m0$dep_transf_vol)))
+base.n,3.3,base final,5476,"",5.476,nrow(d)
+base.pct_universo,3.3,base final como proporção do universo,98.3,"","98,3",pp(nrow(d)/nrow(m0))
+base.n24,3.3,municípios no modelo de 2024,5464,"",5.464,nrow(d24)
+base.n24_perdidos,3.3,saem do modelo de 2024 por falta de receita de 2024,12,"",12,nrow(d) - nrow(d24)
+base.n_empilhado,3.3,município-anos no modelo empilhado,10928,"",10.928,2 * nrow(d24)
+base.n24_rec,3.3,da base com receita corrente declarada em 2024,5466,"",5.466,sum(ok(d$lrec_24))
+base.n24_sem_rec,3.3,da base sem receita corrente declarada em 2024,10,"",10,sum(!ok(d$lrec_24))
+base.n24_sem_aut,3.3,com receita de 2024 mas sem autonomia fiscal calculável,2,"",2,sum(ok(d$lrec_24) & !(ok(d$aut_24) & ok(d$dtv_24)))
+tempo.prazo24,"1, 4.1",homologaram o RREO de 2024 no prazo,36.6,"","36,6",pp(mean(d$r24))
+tempo.prazo25,"1, 4.1",homologaram o RREO de 2025 no prazo,46.4,"","46,4",pp(mean(d$r25))
+tempo.atraso_2anos,4.1,atrasaram nos dois exercícios,46.5,"","46,5",pp(mean(d$r24 == 0 & d$r25 == 0))
+tempo.prazo_2anos,4.1,no prazo nas duas vezes,29.4,"","29,4",pp(mean(d$r24 == 1 & d$r25 == 1))
+tempo.grandes24,4.1,no prazo em 2024 entre os de mais de 500 mil habitantes,72.3,"","72,3","pp(mean(d[pop > 5e+05, r24]))"
+tempo.pequenos24,4.1,no prazo em 2024 entre os de até cinco mil habitantes,34.9,"","34,9","pp(mean(d[pop <= 5000, r24]))"
+sub.n_formal,3.2,itens do subíndice formal,4,"",4,length(d_formal)
+sub.n_prof,3.2,itens do subíndice profissional,4,"",4,length(d_prof)
+ici.media,4.1,média do índice de controle interno,4.77,"","4,77",mean(d$ici)
+ici.dp,4.1,desvio-padrão do índice,1.58,"","1,58",sd(d$ici)
+item.lei,"4.1, 6",instituíram o controle interno por lei,85.4,"","85,4",pp(mean(d$ci_lei))
+item.hierarquia,4.1,posicionam o controle como secretaria exclusiva ou ligada ao prefeito,80.8,"","80,8",pp(mean(d$ci_autonomia))
+item.pessoal,5,têm pessoal próprio no controle interno,91.6,"","91,6",pp(mean(d$ci_pessoal))
+item.efetivo,4.1,responsável com vínculo efetivo,54.9,"","54,9",pp(mean(d$ci_resp_efetivo))
+item.concursado_area,"3.2, 4.1, 5",responsável concursado para a área,19.3,"","19,3",pp(mean(d$ci_resp_concursado_area))
+item.carreira,4.1,existe carreira específica de auditor ou controlador,38.1,"","38,1",pp(mean(d$ci_carreira))
+item.formais_min,5,menor difusão entre os três itens formais mais declarados,81,"",81,"pp(min(c(mean(d$ci_lei), mean(d$ci_autonomia), mean(d$ci_pessoal))))"
+item.formais_max,5,maior difusão entre os três itens formais mais declarados,92,"",92,"pp(max(c(mean(d$ci_lei), mean(d$ci_autonomia), mean(d$ci_pessoal))))"
+cons.pct,4.1,municípios em pelo menos um consórcio ativo,86,"","86,0",pp(mean(d$consorcio))
+cons.prazo24_sim,4.1,no prazo em 2024 entre consorciados,38.1,"","38,1","pp(mean(d[consorcio == 1, r24]))"
+cons.prazo24_nao,4.1,no prazo em 2024 entre não consorciados,27.2,"","27,2","pp(mean(d[consorcio == 0, r24]))"
+cons.prazo25_sim,4.1,no prazo em 2025 entre consorciados,47.7,"","47,7","pp(mean(d[consorcio == 1, r25]))"
+cons.prazo25_nao,4.1,no prazo em 2025 entre não consorciados,38.3,"","38,3","pp(mean(d[consorcio == 0, r25]))"
+cons.ici_sim,4.1,índice médio entre consorciados,4.88,"","4,88","mean(d[consorcio == 1, ici])"
+cons.ici_nao,4.1,índice médio entre não consorciados,4.11,"","4,11","mean(d[consorcio == 0, ici])"
+cons.aut_sim,4.1,autonomia fiscal média entre consorciados,9.5,"","9,5","pp(mean(d[consorcio == 1, autonomia_fiscal]))"
+cons.aut_nao,4.1,autonomia fiscal média entre não consorciados,6,"","6,0","pp(mean(d[consorcio == 0, autonomia_fiscal]))"
+cons.n_consorciados,4.3,municípios consorciados na base,4710,"",4.710,sum(d$consorcio)
+cons.n_nao,4.3,municípios não consorciados na base,766,"",766,sum(d$consorcio == 0)
+cons.gestao,4.3,consorciados com ao menos um consórcio de apoio à gestão,2490,"",2.490,sum(d$cons_gestao == 1)
+cons.so_finalistico,4.3,consorciados apenas em consórcios finalísticos,2220,"",2.220,sum(d$consorcio == 1 & d$cons_gestao == 0)
+id.ufs_mistas,4.3,unidades da federação com consorciados e não consorciados,22,"",22,length(uf_mistas)
+id.mun_ufs_mistas,4.3,municípios nessas unidades da federação,4928,"",4.928,nrow(d[as.character(uf) %chin% as.character(uf_mistas)])
+id.nao_cons_mistas,4.3,não consorciados nessas unidades da federação,693,"",693,nrow(d[as.character(uf) %chin% as.character(uf_mistas) & consorcio ==      0])
+id.nao_cons_nn,4.3,deles no Norte e no Nordeste,84,"",84,"pp(mean(grepl(""Norte|Nordeste"", d[as.character(uf) %chin% as.character(uf_mistas) &      consorcio == 0, regiao])))"
+zero.n,4.2,municípios com índice igual a zero,155,"",155,nrow(z)
+zero.sem_ci,4.2,deles sem nenhuma estrutura de controle declarada,151,"",151,sum(z$ci_existe == 0)
+zero.prazo24,4.2,no prazo em 2024 nesse grupo,42.6,"","42,6",pp(mean(z$r24))
+zero.prazo25,4.2,no prazo em 2025 nesse grupo,63.9,"","63,9",pp(mean(z$r25))
+zero.pb,4.2,desses municípios estão na Paraíba,63,"",63,"sum(z$uf == ""PB"")"
+zero.pb_taxa25,4.2,no prazo em 2025 entre os municípios da Paraíba,86.2,"","86,2","pp(mean(d[uf == ""PB"", r25]))"
+zero.esperado24,4.2,taxa esperada do grupo em 2024 pela média do próprio estado,41.7,"","41,7","pp(mean(d[, mean(r24), by = uf][match(z$uf, uf), V1]))"
+zero.esperado25,4.2,taxa esperada do grupo em 2025 pela média do próprio estado,65.1,"","65,1","pp(mean(d[, mean(r25), by = uf][match(z$uf, uf), V1]))"
+ici.ame24,4.2,efeito marginal do índice por item em 2024,0.4,"","0,4","pp(g(e24, ""ici"", ""est""))"
+ici.p24,4.2,p-valor do índice em 2024,0.49,"","0,49","g(e24, ""ici"", ""p"")"
+ici.ame25,4.2,efeito marginal do índice por item em 2025,1.2,"","1,2","pp(g(e25, ""ici"", ""est""))"
+ici.p25,4.2,p-valor do índice em 2025,0.01,"","0,01","g(e25, ""ici"", ""p"")"
+ici.sete_itens25,4.2,diferença entre zero e sete itens em 2025,8,"",8,"7 * pp(g(e25, ""ici"", ""est""))"
+ici.wcb25,4.2,p-valor do índice em 2025 por wild cluster bootstrap,0.03,"","0,03","wcb(f_ici(""r25""), d, ""ici"")[""p_wcb""]"
+cons.ame24_completo,4.3,efeito do consórcio no modelo completo de 2024,3.4,"","3,4","pp(g(e24, ""consorcio"", ""est""))"
+cons.ame25_completo,4.3,efeito do consórcio no modelo completo de 2025,1.1,"","1,1","pp(g(e25, ""consorcio"", ""est""))"
+cons.p25_completo,4.3,p-valor do consórcio no modelo completo de 2025,0.75,"","0,75","g(e25, ""consorcio"", ""p"")"
+cons.ic24_lo,4.3,limite inferior do IC de 95% do consórcio em 2024,-1.6,"","-1,6","pp(g(e24, ""consorcio"", ""lo""))"
+cons.ic24_hi,4.3,limite superior do IC de 95% do consórcio em 2024,8.4,"","8,4","pp(g(e24, ""consorcio"", ""hi""))"
+cons.ic25_lo,4.3,limite inferior do IC de 95% do consórcio em 2025,-5.5,"","-5,5","pp(g(e25, ""consorcio"", ""lo""))"
+cons.ic25_hi,4.3,limite superior do IC de 95% do consórcio em 2025,7.7,"","7,7","pp(g(e25, ""consorcio"", ""hi""))"
+cons.bruto24,4.3,diferença bruta do consórcio em 20 24,11.1,"","11,1","pp(ame(b, ""consorcio"")$est)"
+cons.dentro_uf24,4.3,efeito do consórcio só com efeitos fixos de UF em 20 24,4.2,"","4,2","pp(ame(u, ""consorcio"")$est)"
+cons.wcb24,4.3,p-valor do consórcio por bootstrap em 20 24,0.31,"","0,31","wcb(f_ici(y), dy, ""consorcio"")[""p_wcb""]"
+r2.sem_uf24,4.3,pseudo-R2 sem efeitos fixos de UF em 20 24,0.005,"","0,005",pseudo_r2(b)
+r2.com_uf24,4.3,pseudo-R2 com efeitos fixos de UF em 20 24,0.178,"","0,178",pseudo_r2(u)
+cons.bruto25,4.3,diferença bruta do consórcio em 20 25,9.4,"","9,4","pp(ame(b, ""consorcio"")$est)"
+cons.dentro_uf25,4.3,efeito do consórcio só com efeitos fixos de UF em 20 25,2,"","2,0","pp(ame(u, ""consorcio"")$est)"
+cons.wcb25,4.3,p-valor do consórcio por bootstrap em 20 25,0.84,"","0,84","wcb(f_ici(y), dy, ""consorcio"")[""p_wcb""]"
+r2.sem_uf25,4.3,pseudo-R2 sem efeitos fixos de UF em 20 25,0.003,"","0,003",pseudo_r2(b)
+r2.com_uf25,4.3,pseudo-R2 com efeitos fixos de UF em 20 25,0.206,"","0,206",pseudo_r2(u)
+sub.formal24,4.2,subíndice formal por item em 20 24,0.4,"","0,4","pp(s[term == ""ic_formal"", est])"
+sub.formal_p24,4.2,p-valor do subíndice formal em 20 24,0.44,"","0,44","s[term == ""ic_formal"", p]"
+sub.prof24,4.2,subíndice profissional por item em 20 24,0.3,"","0,3","pp(s[term == ""ic_prof"", est])"
+sub.prof_p24,4.2,p-valor do subíndice profissional em 20 24,0.71,"","0,71","s[term == ""ic_prof"", p]"
+item.ame_lei24,4.2,efeito marginal de ci_lei em 20 24,3.4,"","3,4","pp(it[term == v, est])"
+item.p_lei24,4.2,p-valor de ci_lei em 20 24,0.008,"","0,008","it[term == v, p]"
+item.holm_lei24,4.2,p de Holm de ci_lei em 20 24,0.065,"","0,065","it[term == v, holm]"
+item.ame_carreira24,4.2,efeito marginal de ci_carreira em 20 24,1.6,"","1,6","pp(it[term == v, est])"
+item.p_carreira24,4.2,p-valor de ci_carreira em 20 24,0.138,"","0,138","it[term == v, p]"
+item.holm_carreira24,4.2,p de Holm de ci_carreira em 20 24,0.968,"","0,968","it[term == v, holm]"
+item.ame_resp_concursado_area24,4.2,efeito marginal de ci_resp_concursado_area em 20 24,0,"","0,0","pp(it[term == v, est])"
+item.p_resp_concursado_area24,4.2,p-valor de ci_resp_concursado_area em 20 24,0.994,"","0,994","it[term == v, p]"
+item.holm_resp_concursado_area24,4.2,p de Holm de ci_resp_concursado_area em 20 24,1,"","1,000","it[term == v, holm]"
+item.wald24,4.2,p do teste de Wald conjunto dos oito itens em 20 24,0.108,"","0,108","pf(W/8, 8, 25, lower.tail = FALSE)"
+sub.formal25,4.2,subíndice formal por item em 20 25,0.6,"","0,6","pp(s[term == ""ic_formal"", est])"
+sub.formal_p25,4.2,p-valor do subíndice formal em 20 25,0.18,"","0,18","s[term == ""ic_formal"", p]"
+sub.prof25,4.2,subíndice profissional por item em 20 25,1.3,"","1,3","pp(s[term == ""ic_prof"", est])"
+sub.prof_p25,4.2,p-valor do subíndice profissional em 20 25,0.07,"","0,07","s[term == ""ic_prof"", p]"
+item.ame_lei25,4.2,efeito marginal de ci_lei em 20 25,2.4,"","2,4","pp(it[term == v, est])"
+item.p_lei25,4.2,p-valor de ci_lei em 20 25,0.235,"","0,235","it[term == v, p]"
+item.holm_lei25,4.2,p de Holm de ci_lei em 20 25,1,"","1,000","it[term == v, holm]"
+item.ame_carreira25,4.2,efeito marginal de ci_carreira em 20 25,5.2,"","5,2","pp(it[term == v, est])"
+item.p_carreira25,4.2,p-valor de ci_carreira em 20 25,0,"","0,000","it[term == v, p]"
+item.holm_carreira25,4.2,p de Holm de ci_carreira em 20 25,0.001,"","0,001","it[term == v, holm]"
+item.ame_resp_concursado_area25,4.2,efeito marginal de ci_resp_concursado_area em 20 25,-1.8,"","-1,8","pp(it[term == v, est])"
+item.p_resp_concursado_area25,4.2,p-valor de ci_resp_concursado_area em 20 25,0.257,"","0,257","it[term == v, p]"
+item.holm_resp_concursado_area25,4.2,p de Holm de ci_resp_concursado_area em 20 25,1,"","1,000","it[term == v, holm]"
+item.wald25,4.2,p do teste de Wald conjunto dos oito itens em 20 25,0,"","0,000","pf(W/8, 8, 25, lower.tail = FALSE)"
+item.lei_boot24,4.2,p da instituição legal em 2024 por bootstrap,0.003,"","0,003","wcb(paste(""r24 ~"", paste(c(itens8, ""consorcio""), collapse = "" + ""),      ""+"", CT(""r24""), ""+ uf""), d24, ""ci_lei"")[""p_wcb""]"
+item.carreira_boot25,4.2,p da carreira em 2025 por bootstrap,0.002,"","0,002","wcb(paste(""r25 ~"", paste(c(itens8, ""consorcio""), collapse = "" + ""),      ""+"", CT(""r25""), ""+ uf""), d, ""ci_carreira"")[""p_wcb""]"
+ctrl.aut24,4.4,"autonomia fiscal, efeito por 10 p.p. em 20 24",4.5,"","4,5","pp(0.1 * e[term == paste0(""aut_"", an), est])"
+ctrl.aut_p24,4.4,p-valor da autonomia fiscal em 20 24,0.06,"","0,06","e[term == paste0(""aut_"", an), p]"
+ctrl.rec_p24,4.4,p-valor da receita per capita em 20 24,0.13,"","0,13","e[term == paste0(""lrec_"", an), p]"
+ctrl.dtv24,4.4,transferências voluntárias por 10 p.p. em 20 24,2.9,"","2,9","pp(0.1 * e[term == paste0(""dtv_"", an), est])"
+mpl.ici24,4.4,coeficiente do índice no modelo linear em 20 24,0.4,"","0,4","pp(l[term == ""ici"", est])"
+mpl.ici_p24,4.4,p-valor do índice no modelo linear em 20 24,0.52,"","0,52","l[term == ""ici"", p]"
+mpl.dentro01_24,4.4,previsões do modelo linear entre 0 e 1 em 20 24,97.6,"","97,6",pp(mean(pr >= 0 & pr <= 1))
+sub50.ici24,4.4,índice na subamostra de menos de 50 mil em 20 24,0.6,"","0,6",pp(p50$est)
+sub50.p24,4.4,p-valor nessa subamostra em 20 24,0.283,"","0,283",p50$p
+semdtv.cons24,4.4,consórcio sem o controle de transferências em 20 24,3.5,"","3,5",pp(sd_$est)
+apoio.gestao24,4.3,consórcio de apoio à gestão em 20 24,2.9,"","2,9","pp(ct$estimate[grep(""gestao"", ct$contrast)])"
+apoio.gestao_p24,4.3,p-valor do apoio à gestão em 20 24,0.31,"","0,31","ct$p.value[grep(""gestao"", ct$contrast)]"
+apoio.fim24,4.3,consórcio só finalístico em 20 24,3.7,"","3,7","pp(ct$estimate[grep(""finalistico"", ct$contrast)])"
+apoio.fim_p24,4.3,p-valor do só finalístico em 20 24,0.15,"","0,15","ct$p.value[grep(""finalistico"", ct$contrast)]"
+ctrl.aut25,4.4,"autonomia fiscal, efeito por 10 p.p. em 20 25",3.2,"","3,2","pp(0.1 * e[term == paste0(""aut_"", an), est])"
+ctrl.aut_p25,4.4,p-valor da autonomia fiscal em 20 25,0.01,"","0,01","e[term == paste0(""aut_"", an), p]"
+ctrl.rec_p25,4.4,p-valor da receita per capita em 20 25,0.07,"","0,07","e[term == paste0(""lrec_"", an), p]"
+ctrl.dtv25,4.4,transferências voluntárias por 10 p.p. em 20 25,1.9,"","1,9","pp(0.1 * e[term == paste0(""dtv_"", an), est])"
+mpl.ici25,4.4,coeficiente do índice no modelo linear em 20 25,1.1,"","1,1","pp(l[term == ""ici"", est])"
+mpl.ici_p25,4.4,p-valor do índice no modelo linear em 20 25,0.01,"","0,01","l[term == ""ici"", p]"
+mpl.dentro01_25,4.4,previsões do modelo linear entre 0 e 1 em 20 25,98.1,"","98,1",pp(mean(pr >= 0 & pr <= 1))
+sub50.ici25,4.4,índice na subamostra de menos de 50 mil em 20 25,1.4,"","1,4",pp(p50$est)
+sub50.p25,4.4,p-valor nessa subamostra em 20 25,0.001,"","0,001",p50$p
+semdtv.cons25,4.4,consórcio sem o controle de transferências em 20 25,1.1,"","1,1",pp(sd_$est)
+apoio.gestao25,4.3,consórcio de apoio à gestão em 20 25,-0.1,"","-0,1","pp(ct$estimate[grep(""gestao"", ct$contrast)])"
+apoio.gestao_p25,4.3,p-valor do apoio à gestão em 20 25,0.97,"","0,97","ct$p.value[grep(""gestao"", ct$contrast)]"
+apoio.fim25,4.3,consórcio só finalístico em 20 25,1.7,"","1,7","pp(ct$estimate[grep(""finalistico"", ct$contrast)])"
+apoio.fim_p25,4.3,p-valor do só finalístico em 20 25,0.61,"","0,61","ct$p.value[grep(""finalistico"", ct$contrast)]"
+sub50.n,4.4,municípios com menos de 50 mil habitantes na base,4813,"",4.813,nrow(d[pop < 50000])
+zero.fora_ici25,4.2,índice em 2025 excluindo os municípios sem nenhum item,1.5,"","1,5","pp(ame(ajusta(f_ici(""r25""), d[ici > 0]), ""ici"")$est)"
+zero.fora_p25,4.2,p-valor do índice sem esse grupo,0.002,"","0,002","ame(ajusta(f_ici(""r25""), d[ici > 0]), ""ici"")$p"
+atrito.n,4.4,municípios com MUNIC e sem receita no Finbra,71,"",71,nrow(fora)
+atrito.prazo24,4.4,no prazo em 2024 entre os excluídos por falta de Finbra,1.4,"","1,4",pp(mean(fora$r24))
+atrito.prazo25,4.4,no prazo em 2025 entre os excluídos por falta de Finbra,14.1,"","14,1",pp(mean(fora$r25))
+atrito.n_com_munic,4.4,municípios que responderam ao bloco da MUNIC,5549,"",5.549,sum(!is.na(m0$ici))
+troca.pct,4.5,municípios em que o prefeito eleito em 2024 não era o de 2020,55,"",55,pp(mean(dt25$troca_prefeito))
+troca.prazo24_troca,4.5,no prazo em 2024 onde houve troca,35.6,"","35,6","pp(mean(dt24[troca_prefeito == 1, r24]))"
+troca.prazo24_cont,4.5,no prazo em 2024 onde o prefeito permaneceu,37.9,"","37,9","pp(mean(dt24[troca_prefeito == 0, r24]))"
+troca.ame24,4.5,efeito da troca de prefeito em 20 24,-4.5,"","-4,5",pp(tt$est)
+troca.p24,4.5,p-valor da troca em 20 24,0.005,"","0,005",tt$p
+troca.wcb24,4.5,p da troca por bootstrap em 20 24,0.004,"","0,004","wcb(paste(y, ""~ troca_prefeito + ici + consorcio +"", CT(y), ""+ uf""),      dy, ""troca_prefeito"")[""p_wcb""]"
+troca.ame25,4.5,efeito da troca de prefeito em 20 25,0.2,"","0,2",pp(tt$est)
+troca.p25,4.5,p-valor da troca em 20 25,0.839,"","0,839",tt$p
+troca.wcb25,4.5,p da troca por bootstrap em 20 25,0.74,"","0,740","wcb(paste(y, ""~ troca_prefeito + ici + consorcio +"", CT(y), ""+ uf""),      dy, ""troca_prefeito"")[""p_wcb""]"
+grupo.lei24_cont,4.5,ci_lei onde o prefeito permaneceu,5.1,"","5,1",pp(gg$estimate[1])
+grupo.lei24_cont_p,4.5,p de ci_lei com continuidade,0.009,"","0,009",gg$p.value[1]
+grupo.lei24_troca,4.5,ci_lei onde o prefeito mudou,2.2,"","2,2",pp(gg$estimate[2])
+grupo.lei24_dif,4.5,diferença entre os grupos para ci_lei,-2.9,"","-2,9",pp(hh$estimate)
+grupo.lei24_dif_p,4.5,p da diferença entre os grupos para ci_lei,0.3,"","0,30",hh$p.value
+grupo.carreira25_cont,4.5,ci_carreira onde o prefeito permaneceu,6,"","6,0",pp(gg$estimate[1])
+grupo.carreira25_cont_p,4.5,p de ci_carreira com continuidade,0.039,"","0,039",gg$p.value[1]
+grupo.carreira25_troca,4.5,ci_carreira onde o prefeito mudou,4.4,"","4,4",pp(gg$estimate[2])
+grupo.carreira25_dif,4.5,diferença entre os grupos para ci_carreira,-1.6,"","-1,6",pp(hh$estimate)
+grupo.carreira25_dif_p,4.5,p da diferença entre os grupos para ci_carreira,0.69,"","0,69",hh$p.value
+emp.municipios,4.5,municípios no modelo empilhado da troca,5453,"",5.453,uniqueN(lt$ibge7)
+emp.obs,4.5,município-anos no modelo empilhado da troca,10906,"",10.906,nrow(lt)
+emp.dif,4.5,diferença do efeito da troca entre 2025 e 2024,4.7,"","4,7",pp(h$estimate)
+emp.dif_lo,4.5,limite inferior do IC de 95% dessa diferença,1.1,"","1,1",pp(h$conf.low)
+emp.dif_hi,4.5,limite superior do IC de 95% dessa diferença,8.3,"","8,3",pp(h$conf.high)
+emp.dif_p,4.5,p-valor dessa diferença,0.01,"","0,010",h$p.value
+emp.dif_wcb,4.5,p dessa diferença por bootstrap,0.011,"","0,011","wcb(f_tr, lt, ""ano2025:troca"")[""p_wcb""]"
+sens.carreira_est,4.4,"carreira em 2025 no modelo linear, sem fator omitido",5.1,"","5,1",pp(sc$est)
+sens.carreira_rv,4.4,variância residual que um fator omitido precisaria explicar para anular a carreira,4.6,"","4,6",pp(sc$rv)
+sens.carreira_rva,4.4,variância residual para tirar a significância da carreira a 5%,2.3,"","2,3",pp(sc$rv_a)
+sens.carreira_lpop3,4.4,carreira ajustada por fator três vezes a população,4.5,"","4,5","pp(sc$b(""lpop"", 3)[""est""])"
+sens.carreira_lpop3_t,4.4,estatística t da carreira nesse cenário,3.6,"","3,6","sc$b(""lpop"", 3)[""t""]"
+sens.carreira_aut3,4.4,carreira ajustada por fator três vezes a autonomia fiscal,4.9,"","4,9","pp(sc$b(""aut"", 3)[""est""])"
+sens.lei_est,4.4,"instituição legal em 2024 no modelo linear, sem fator omitido",3.2,"","3,2",pp(sl$est)
+sens.lei_rv,4.4,variância residual para anular a instituição legal,2.3,"","2,3",pp(sl$rv)
+sens.lei_rva,4.4,variância residual para tirar a sua significância a 5%,0.6,"","0,6",pp(sl$rv_a)
+sens.lei_lpop3,4.4,instituição legal ajustada por fator três vezes a população,2.7,"","2,7","pp(sl$b(""lpop"", 3)[""est""])"
+sens.lei_lpop3_t,4.4,estatística t da instituição legal nesse cenário,2.3,"","2,3","sl$b(""lpop"", 3)[""t""]"
+sens.tcrit,4.4,valor crítico de t com 25 graus de liberdade,2.06,"","2,06",sl$tcrit
+sens.lei_se_cl,4.4,erro-padrão agrupado por UF da instituição legal em 2024,1.2,"","1,2",pp(sl$se_cl)
+sens.lei_se_classico,4.4,erro-padrão clássico da instituição legal em 2024,1.9,"","1,9",pp(sl$se)
+sens.lei_se_hc3,4.4,erro-padrão HC3 da instituição legal em 2024,1.8,"","1,8",pp(sl$se_hc3)
+sens.lei_p_hc3,4.4,p-valor da instituição legal com HC3,0.07,"","0,07",sl$p_hc3
+sens.carreira_p_hc3,4.4,p-valor da carreira em 2025 com HC3,5e-04,"","0,0005",sc$p_hc3
+vif.lpop24,4.4,fator de inflação da variância do log da população em 20 24,5,"","5,0","gv[""lpop""]"
+vif.itens_min24,4.4,menor VIF entre os oito itens em 20 24,1.2,"","1,2",min(gv[itens8])
+vif.itens_max24,4.4,maior VIF entre os oito itens em 20 24,2,"","2,0",max(gv[itens8])
+vif.lpop25,4.4,fator de inflação da variância do log da população em 20 25,5,"","5,0","gv[""lpop""]"
+vif.itens_min25,4.4,menor VIF entre os oito itens em 20 25,1.2,"","1,2",min(gv[itens8])
+vif.itens_max25,4.4,maior VIF entre os oito itens em 20 25,2,"","2,0",max(gv[itens8])
+tetra.dentro,3.2,correlação tetracórica média dentro de cada subíndice,0.48,"","0,48",mean(dentro)
+tetra.entre,3.2,correlação tetracórica média entre os subíndices,0.25,"","0,25","mean(ct[d_formal, d_prof])"
+vif8.min,3.2,menor VIF dos oito itens estimados juntos,1.1,"","1,1",min(vif8)
+vif8.max,3.2,maior VIF dos oito itens estimados juntos,1.6,"","1,6",max(vif8)
+cor.pop_rec,4.1,correlação entre log da população e receita per capita,-0.66,"","-0,66","cm[""lpop"", ""lrec_25""]"
+cor.pop_aut,4.1,correlação entre log da população e autonomia fiscal,0.6,"","0,60","cm[""lpop"", ""aut_25""]"
+boot.B,3.3,replicações do wild cluster bootstrap,9999,"",9.999,9999
+inf.gl,"3.3, 4.4",graus de liberdade do erro agrupado (estados menos um),25,"",25,uniqueN(d$uf) - 1
+univ.obrigados,1,municípios obrigados ao RREO (os 5.570 entes menos Brasília e Fernando de Noronha),5568,"",5.568,"nrow(m0[!ibge7 %in% c(""5300108"", ""2605459"")])"
+univ.r24,1,municípios obrigados que homologaram no prazo o RREO de 2024,2008,"",2.008,"m0[!ibge7 %in% c(""5300108"", ""2605459""), sum(r24 == 1, na.rm = TRUE)]"
+univ.r24_pct,1,proporção dos municípios obrigados que homologou no prazo o RREO de 2024,36.1,%,"36,1","m0[!ibge7 %in% c(""5300108"", ""2605459""), pp(sum(r24 == 1, na.rm = TRUE)/.N)]"
+prev.ici0_25,4.2,probabilidade prevista em 2025 do grupo sem nenhum item,45.8,"","45,8","pp(pr[k == 0, estimate])"
+prev.ici1_25,4.2,probabilidade prevista em 2025 com um item,40.8,"","40,8","pp(pr[k == 1, estimate])"
+prev.ici7_25,4.2,probabilidade prevista em 2025 com os sete itens,49.2,"","49,2","pp(pr[k == 7, estimate])"
+emp.carreira_dif,4.4,crescimento da associação da carreira de 2024 para 2025,3.7,"","3,7","dc[""est""]"
+emp.carreira_dif_p,4.4,p-valor desse crescimento,0.01,"","0,01","dc[""p""]"
+emp.carreira_dif_wcb,4.4,p desse crescimento por bootstrap,0.02,"","0,02","wcb(f_e8, lg8, ""ano2025:ci_carreira"")[""p_wcb""]"
+emp.lei_dif,4.4,variação da associação da instituição legal entre os anos,-1.1,"","-1,1","dl[""est""]"
+emp.lei_dif_p,4.4,p-valor dessa variação,0.66,"","0,66","dl[""p""]"
+emp.wald8_dif,4.4,"p do teste conjunto das oito diferenças entre os anos, F com 25 g.l.",0.24,"","0,24","pf(Wj/8, 8, uniqueN(d$uf) - 1, lower.tail = FALSE)"
+emp.wald8_dif_chi2,4.4,p do mesmo teste na aproximação chi-quadrado,0.19,"","0,19","pchisq(Wj, 8, lower.tail = FALSE)"
+rgf.n24,4.4,municípios com RGF quadrimestral em 20 24,3179,"",3.179,nrow(dg)
+rgf.ici24,4.4,associação do índice com o RGF em 20 24,1.2,"","1,2","pp(eg[term == ""ici"", est])"
+rgf.ici_p24,4.4,p-valor dessa associação em 20 24,0.132,"","0,132","eg[term == ""ici"", p]"
+rgf.n25,4.4,municípios com RGF quadrimestral em 20 25,3165,"",3.165,nrow(dg)
+rgf.ici25,4.4,associação do índice com o RGF em 20 25,2,"","2,0","pp(eg[term == ""ici"", est])"
+rgf.ici_p25,4.4,p-valor dessa associação em 20 25,0.006,"","0,006","eg[term == ""ici"", p]"
+ctrl.dtv24_cruzado,4.4,"efeito das transferências de 2025 sobre a pontualidade de 2024, por 10 p.p.",5.4,"","5,4",pp(0.1 * ecz$est)
+ctrl.dtv24_cruzado_p,4.4,p-valor desse efeito,0.001,"","0,001",ecz$p
+sic.linhas24,3.1,entes municipais no arquivo do RREO de 2024,5544,"",5.544,nrow(s24)
+sic.linhas25,3.1,entes municipais no arquivo do RREO de 2025,5527,"",5.527,nrow(s25)
+sic.retif24,3.1,relatórios de 2024 no prazo com data de homologação posterior ao vencimento,590,"",590,"s24[prazo == ""Sim"" & data_hom > v24, .N]"
+sic.retif25,3.1,relatórios de 2025 no prazo com data de homologação posterior ao vencimento,841,"",841,"s25[prazo == ""Sim"" & data_hom > v25, .N]"
+sic.fora_com_data_no_prazo24,3.1,relatórios de 2024 fora do prazo com data até o vencimento,0,"",0,"s24[prazo != ""Sim"" & data_hom <= v24, .N]"
+sic.fora_com_data_no_prazo25,3.1,relatórios de 2025 fora do prazo com data até o vencimento,0,"",0,"s25[prazo != ""Sim"" & data_hom <= v25, .N]"
+sic.sem_rreo24_universo,3.1,dos 5.570 municípios sem RREO de 2024 no arquivo,26,"",26,sum(!m0$ibge7 %chin% s24$ibge7)
+sic.sem_rreo25_universo,3.1,dos 5.570 municípios sem RREO de 2025 no arquivo,44,"",44,sum(!m0$ibge7 %chin% s25$ibge7)
+sic.com_rreo25_universo,3.1,dos 5.570 municípios com RREO de 2025 registrado,5526,"",5.526,sum(m0$ibge7 %chin% s25$ibge7)
+sic.sem_rreo24_base,3.1,da base analisada sem RREO de 2024 homologado,11,"",11,sum(!d$ibge7 %chin% s24$ibge7)
+sic.sem_rreo25_base,3.1,da base analisada sem RREO de 2025 homologado,12,"",12,sum(!d$ibge7 %chin% s25$ibge7)
+cnm.fichas,3.2,fichas de consórcios no arquivo da CNM,727,"",727,nrow(con)
+cnm.ativos,3.2,consórcios com situação ativa constituídos até 2024,721,"",721,length(at)
+cnm.com_lista,3.2,consórcios ativos com lista de municípios membros,667,"",667,sum(nmu[at] > 0)
+cnm.vinculos,3.2,vínculos município-consórcio nessas listas,13049,"",13.049,sum(nmu[at])
+cnm.sem_lista,5,consórcios ativos sem lista de membros publicada,54,"",54,sum(nmu[at] == 0)
+tse.cw_entes,3.2,entes na tabela de correspondência TSE-IBGE,5570,"",5.570,uniqueN(cw$codigo_ibge)
+tse.definida,3.2,municípios com a troca de prefeito definida,5554,"",5.554,sum(!is.na(m0$troca_prefeito))
+tse.sem_registro,3.2,municípios sem registro de prefeito eleito em 2024,16,"",16,sum(is.na(m0$troca_prefeito))
+tse.sem_registro_mun,3.2,"municípios, fora o Distrito Federal, sem registro de prefeito eleito",15,"",15,sum(is.na(m0$troca_prefeito)) - 1
+tse.continuidade,3.2,municípios em que o prefeito permaneceu,2508,"",2.508,"sum(m0$troca_prefeito == 0, na.rm = TRUE)"
+tse.troca,3.2,municípios em que o prefeito mudou,3046,"",3.046,"sum(m0$troca_prefeito == 1, na.rm = TRUE)"
+munic.linhas,3.1,municípios no bloco de governança da MUNIC 2024,5570,"",5.570,nrow(gv)
+munic.invalidos,3.3,não informaram ou recusaram a questão de controle interno,21,"",21,"sum(gv$Mgov09 %in% c(""Não informou"", ""Recusa""))"
+par.carr_formal_25,B,"carreira menos média dos itens formais, 2025 (p.p.)",4.52692150595368,"","4,5",R/07_testes_complementares.R
+par.carr_formal_24,B,"carreira menos média dos itens formais, 2024 (p.p.)",1.41384350291084,"","1,4",R/07_testes_complementares.R
+par.carr_formal_24p,B,"p da diferença carreira x formais, 2024",0.146757923657403,"","0,15",R/07_testes_complementares.R
+par.sub_25,B,"subíndice profissional menos formal, 2025 (p.p.)",0.652093586023133,"","0,7",R/07_testes_complementares.R
+par.sub_25p,B,"p da diferença entre subíndices, 2025",0.474896730991567,"","0,47",R/07_testes_complementares.R
+par.mde_24,B,"efeito mínimo detectável do consórcio, 2024 (80%, 5%)",7.08407949155367,"","7,1",R/07_testes_complementares.R
+par.mde_25,B,"efeito mínimo detectável do consórcio, 2025 (80%, 5%)",9.32818611539981,"","9,3",R/07_testes_complementares.R
+par.tost_24,B,"p do TOST do consórcio contra ±3 p.p., 2024",0.563681065198778,"","0,56",R/07_testes_complementares.R
+par.tost_25,B,"p do TOST do consórcio contra ±3 p.p., 2025",0.289195266386446,"","0,29",R/07_testes_complementares.R
+par.auc_b24,B,"AUC do modelo de risco base, 2024",0.768942041534524,"","0,769",R/07_testes_complementares.R
+par.auc_m24,B,"AUC com carreira e troca, 2024",0.770427921975556,"","0,770",R/07_testes_complementares.R
+par.auc_b25,B,"AUC do modelo de risco base, 2025",0.777856129132372,"","0,778",R/07_testes_complementares.R
+par.auc_m25,B,"AUC com carreira e troca, 2025",0.779443181842673,"","0,779",R/07_testes_complementares.R
+par.top20_b25,B,"% em atraso entre os 20% de maior risco previsto, modelo base, 2025",86.7337602927722,"","86,7",R/07_testes_complementares.R
+par.top20_m25,B,"% em atraso entre os 20% de maior risco previsto, com carreira e troca, 2025",87.099725526075,"","87,1",R/07_testes_complementares.R
+par.atraso_25,B,% em atraso em 2025 na amostra com dado eleitoral,53.6603221083455,"","53,7",R/07_testes_complementares.R
+c19.n,B,municípios da base com resposta ao quesito 17 da MUNIC 2019,5472,"",5.472,R/08_carreira_2019.R
+c19.pct,B,% com carreira específica em 2019,25.0365497076023,"","25,0",R/08_carreira_2019.R
+c19.persist,B,% dos que tinham carreira em 2019 e a mantinham em 2024,81.0948905109489,"","81,1",R/08_carreira_2019.R
+c19.novas,B,% dos sem carreira em 2019 que a tinham em 2024,23.7932715748415,"","23,8",R/08_carreira_2019.R
+c19.r25,B,"carreira de 2019, RREO 2025 (p.p.)",2.46879955982302,"","2,5",R/08_carreira_2019.R
+c19.r25p,B,"p da carreira de 2019, RREO 2025",0.101127770604194,"","0,10",R/08_carreira_2019.R
+c19.r24,B,"carreira de 2019, RREO 2024 (p.p.)",1.50266610695351,"","1,5",R/08_carreira_2019.R
+c19.r24p,B,"p da carreira de 2019, RREO 2024",0.265247557292841,"","0,27",R/08_carreira_2019.R
+c19.ambas25,B,"carreira em 2019 e 2024 contra nenhuma, RREO 2025 (p.p.)",5.88010128646351,"","5,9",R/08_carreira_2019.R
+c19.so24_25,B,"carreira só em 2024 contra nenhuma, RREO 2025 (p.p.)",4.52535412405025,"","4,5",R/08_carreira_2019.R
+c19.so24_25p,B,"p da carreira só em 2024, RREO 2025",0.00368245723926719,"","0,004",R/08_carreira_2019.R
+c19.so19_25,B,"carreira só em 2019 contra nenhuma, RREO 2025 (p.p.)",-0.445861023280456,"","-0,4",R/08_carreira_2019.R
+c19.so19_25p,B,"p da carreira só em 2019, RREO 2025",0.872675533736711,"","0,87",R/08_carreira_2019.R
+trc.n,B,município-relatórios no painel das três transições,140303,"",140.303,R/09_transicoes.R
+trc.mun,B,municípios-ciclo no painel,16229,"",16.229,R/09_transicoes.R
+trc.t16,B,municípios com troca de prefeito na eleição de 2016,4223,"",4.223,R/09_transicoes.R
+trc.t20,B,municípios com troca de prefeito na eleição de 2020,3355,"",3.355,R/09_transicoes.R
+trc.ppre,B,p do teste conjunto dos relatórios do ano anterior à eleição,0.423236479356087,"","0,42",R/09_transicoes.R
+trc.ant_b1,B,"troca x relatório ant_b1 , três transições (p.p.)",0.442052794576988,"","0,4",R/09_transicoes.R
+trc.ant_b1.p,B,"p de ant_b1 , três transições",0.509302117184389,"","0,51",R/09_transicoes.R
+trc.ant_b5,B,"troca x relatório ant_b5 , três transições (p.p.)",-0.276433063464525,"","-0,3",R/09_transicoes.R
+trc.ant_b5.p,B,"p de ant_b5 , três transições",0.727427946963207,"","0,73",R/09_transicoes.R
+trc.ant_b6,B,"troca x relatório ant_b6 , três transições (p.p.)",0.533570658259415,"","0,5",R/09_transicoes.R
+trc.ant_b6.p,B,"p de ant_b6 , três transições",0.434300676801693,"","0,43",R/09_transicoes.R
+trc.ele_b5,B,"troca x relatório ele_b5 , três transições (p.p.)",-0.836996584312261,"","-0,8",R/09_transicoes.R
+trc.ele_b5.p,B,"p de ele_b5 , três transições",0.322759563600071,"","0,32",R/09_transicoes.R
+trc.ele_b6,B,"troca x relatório ele_b6 , três transições (p.p.)",-4.8736002855221,"","-4,9",R/09_transicoes.R
+trc.ele_b6.p,B,"p de ele_b6 , três transições",0.0106862635021762,"","0,011",R/09_transicoes.R
+trc.pos_b1,B,"troca x relatório pos_b1 , três transições (p.p.)",-0.613993242240412,"","-0,6",R/09_transicoes.R
+trc.pos_b1.p,B,"p de pos_b1 , três transições",0.487198345025406,"","0,49",R/09_transicoes.R
+trc.pos_b5,B,"troca x relatório pos_b5 , três transições (p.p.)",1.31379099808113,"","1,3",R/09_transicoes.R
+trc.pos_b5.p,B,"p de pos_b5 , três transições",0.110314006039115,"","0,11",R/09_transicoes.R
+trc.pos_b6,B,"troca x relatório pos_b6 , três transições (p.p.)",1.2490177276514,"","1,2",R/09_transicoes.R
+trc.pos_b6.p,B,"p de pos_b6 , três transições",0.0993510442010493,"","0,099",R/09_transicoes.R
+trc.2016.ppre,B,"p do teste conjunto pré-eleição, 2016",0.0244374378565606,"","0,024",R/09_transicoes.R
+trc.2016.n,B,"município-relatórios no painel, 2016",40570,"",40.570,R/09_transicoes.R
+trc.2016.ant_b1,B,"troca x ant_b1 , 2016 (p.p.)",2.4158636724597,"","2,4",R/09_transicoes.R
+trc.2016.ant_b1.p,B,"p de ant_b1 , 2016",0.0672627712819405,"","0,067",R/09_transicoes.R
+trc.2016.ant_b5,B,"troca x ant_b5 , 2016 (p.p.)",-0.490408227345598,"","-0,5",R/09_transicoes.R
+trc.2016.ant_b5.p,B,"p de ant_b5 , 2016",0.815965981809139,"","0,82",R/09_transicoes.R
+trc.2016.ant_b6,B,"troca x ant_b6 , 2016 (p.p.)",0.282477275490457,"","0,3",R/09_transicoes.R
+trc.2016.ant_b6.p,B,"p de ant_b6 , 2016",0.848861418381824,"","0,85",R/09_transicoes.R
+trc.2016.ele_b5,B,"troca x ele_b5 , 2016 (p.p.)",0.991993257215009,"","1,0",R/09_transicoes.R
+trc.2016.ele_b5.p,B,"p de ele_b5 , 2016",0.611552593335451,"","0,61",R/09_transicoes.R
+trc.2016.ele_b6,B,"troca x ele_b6 , 2016 (p.p.)",-4.51810573806735,"","-4,5",R/09_transicoes.R
+trc.2016.ele_b6.p,B,"p de ele_b6 , 2016",0.110149598685098,"","0,11",R/09_transicoes.R
+trc.2016.pos_b1,B,"troca x pos_b1 , 2016 (p.p.)",0.740962690359605,"","0,7",R/09_transicoes.R
+trc.2016.pos_b1.p,B,"p de pos_b1 , 2016",0.67182057849743,"","0,67",R/09_transicoes.R
+trc.2016.pos_b5,B,"troca x pos_b5 , 2016 (p.p.)",0.484542105303894,"","0,5",R/09_transicoes.R
+trc.2016.pos_b5.p,B,"p de pos_b5 , 2016",0.7303607886126,"","0,73",R/09_transicoes.R
+trc.2016.pos_b6,B,"troca x pos_b6 , 2016 (p.p.)",1.61736408507612,"","1,6",R/09_transicoes.R
+trc.2016.pos_b6.p,B,"p de pos_b6 , 2016",0.315103417456614,"","0,32",R/09_transicoes.R
+trc.2016.b6,B,"troca no 6.º bimestre do ano da eleição, 2016 (p.p.)",-4.51810573806735,"","-4,5",R/09_transicoes.R
+trc.2016.b6p,B,"p do 6.º bimestre, 2016",0.110149598685098,"","0,110",R/09_transicoes.R
+trc.2020.ppre,B,"p do teste conjunto pré-eleição, 2020",0.933461097702815,"","0,933",R/09_transicoes.R
+trc.2020.n,B,"município-relatórios no painel, 2020",49919,"",49.919,R/09_transicoes.R
+trc.2020.ant_b1,B,"troca x ant_b1 , 2020 (p.p.)",-0.535219969147238,"","-0,5",R/09_transicoes.R
+trc.2020.ant_b1.p,B,"p de ant_b1 , 2020",0.710120699069253,"","0,71",R/09_transicoes.R
+trc.2020.ant_b5,B,"troca x ant_b5 , 2020 (p.p.)",0.106601867026269,"","0,1",R/09_transicoes.R
+trc.2020.ant_b5.p,B,"p de ant_b5 , 2020",0.952046103135994,"","0,95",R/09_transicoes.R
+trc.2020.ant_b6,B,"troca x ant_b6 , 2020 (p.p.)",0.035362707370524,"","0,0",R/09_transicoes.R
+trc.2020.ant_b6.p,B,"p de ant_b6 , 2020",0.977629705964181,"","0,98",R/09_transicoes.R
+trc.2020.ele_b5,B,"troca x ele_b5 , 2020 (p.p.)",-0.738360446381665,"","-0,7",R/09_transicoes.R
+trc.2020.ele_b5.p,B,"p de ele_b5 , 2020",0.684697018878653,"","0,68",R/09_transicoes.R
+trc.2020.ele_b6,B,"troca x ele_b6 , 2020 (p.p.)",-6.67795727458115,"","-6,7",R/09_transicoes.R
+trc.2020.ele_b6.p,B,"p de ele_b6 , 2020",0.00114396895216059,"","0,001",R/09_transicoes.R
+trc.2020.pos_b1,B,"troca x pos_b1 , 2020 (p.p.)",-0.721736944144047,"","-0,7",R/09_transicoes.R
+trc.2020.pos_b1.p,B,"p de pos_b1 , 2020",0.675967725925586,"","0,68",R/09_transicoes.R
+trc.2020.pos_b5,B,"troca x pos_b5 , 2020 (p.p.)",0.483634609310051,"","0,5",R/09_transicoes.R
+trc.2020.pos_b5.p,B,"p de pos_b5 , 2020",0.729753245724176,"","0,73",R/09_transicoes.R
+trc.2020.pos_b6,B,"troca x pos_b6 , 2020 (p.p.)",0.797283317974379,"","0,8",R/09_transicoes.R
+trc.2020.pos_b6.p,B,"p de pos_b6 , 2020",0.524592059998127,"","0,52",R/09_transicoes.R
+trc.2020.b6,B,"troca no 6.º bimestre do ano da eleição, 2020 (p.p.)",-6.67795727458115,"","-6,7",R/09_transicoes.R
+trc.2020.b6p,B,"p do 6.º bimestre, 2020",0.00114396895216059,"","0,001",R/09_transicoes.R
+trc.2024.ppre,B,"p do teste conjunto pré-eleição, 2024",0.323100795464454,"","0,323",R/09_transicoes.R
+trc.2024.n,B,"município-relatórios no painel, 2024",49814,"",49.814,R/09_transicoes.R
+trc.2024.ant_b1,B,"troca x ant_b1 , 2024 (p.p.)",0.224398187590626,"","0,2",R/09_transicoes.R
+trc.2024.ant_b1.p,B,"p de ant_b1 , 2024",0.831743958625042,"","0,83",R/09_transicoes.R
+trc.2024.ant_b5,B,"troca x ant_b5 , 2024 (p.p.)",-0.53093874662333,"","-0,5",R/09_transicoes.R
+trc.2024.ant_b5.p,B,"p de ant_b5 , 2024",0.69032762893527,"","0,69",R/09_transicoes.R
+trc.2024.ant_b6,B,"troca x ant_b6 , 2024 (p.p.)",1.15306212349876,"","1,2",R/09_transicoes.R
+trc.2024.ant_b6.p,B,"p de ant_b6 , 2024",0.199511822415975,"","0,20",R/09_transicoes.R
+trc.2024.ele_b5,B,"troca x ele_b5 , 2024 (p.p.)",-2.00684476330288,"","-2,0",R/09_transicoes.R
+trc.2024.ele_b5.p,B,"p de ele_b5 , 2024",0.0838186061075792,"","0,084",R/09_transicoes.R
+trc.2024.ele_b6,B,"troca x ele_b6 , 2024 (p.p.)",-3.32981746708865,"","-3,3",R/09_transicoes.R
+trc.2024.ele_b6.p,B,"p de ele_b6 , 2024",0.0650840147176905,"","0,065",R/09_transicoes.R
+trc.2024.pos_b1,B,"troca x pos_b1 , 2024 (p.p.)",-1.34377600795699,"","-1,3",R/09_transicoes.R
+trc.2024.pos_b1.p,B,"p de pos_b1 , 2024",0.368041273768614,"","0,37",R/09_transicoes.R
+trc.2024.pos_b5,B,"troca x pos_b5 , 2024 (p.p.)",2.63681529313541,"","2,6",R/09_transicoes.R
+trc.2024.pos_b5.p,B,"p de pos_b5 , 2024",0.132423442228948,"","0,13",R/09_transicoes.R
+trc.2024.pos_b6,B,"troca x pos_b6 , 2024 (p.p.)",1.46388085996359,"","1,5",R/09_transicoes.R
+trc.2024.pos_b6.p,B,"p de pos_b6 , 2024",0.385985066721982,"","0,39",R/09_transicoes.R
+trc.2024.b6,B,"troca no 6.º bimestre do ano da eleição, 2024 (p.p.)",-3.32981746708865,"","-3,3",R/09_transicoes.R
+trc.2024.b6p,B,"p do 6.º bimestre, 2024",0.0650840147176905,"","0,065",R/09_transicoes.R
+trc.z2020.b6,B,"6.º bim. do ano da eleição, ausente = fora do prazo, 2020 (p.p.)",-6.6714193881564,"","-6,7",R/09_transicoes.R
+trc.z2020.b6p,B,"p, ausente = fora do prazo, 2020",0.00111334186408031,"","0,001",R/09_transicoes.R
+trc.z2024.b6,B,"6.º bim. do ano da eleição, ausente = fora do prazo, 2024 (p.p.)",-3.3298910820642,"","-3,3",R/09_transicoes.R
+trc.z2024.b6p,B,"p, ausente = fora do prazo, 2024",0.0641457058426261,"","0,064",R/09_transicoes.R
+cp.n,B,município-exercícios no painel da carreira,37356,"",37.356,R/10_carreira_painel.R
+cp.mun,B,municípios no painel da carreira,5472,"",5.472,R/10_carreira_painel.R
+cp.criou_n,B,municípios que criaram carreira entre 2019 e 2024,976,"",976,R/10_carreira_painel.R
+cp.media,B,"criou carreira, média 2021-2025 (inclui 2022) contra 2019 (p.p.)",2.7674687266684,"","2,8",R/10_carreira_painel.R
+cp.media_p,B,"p da média 2021-2025 (inclui 2022), criou",0.152024275915896,"","0,15",R/10_carreira_painel.R
+cp.mud_criou,B,criou: 2025 menos 2017 (p.p.),4.13970673161266,"","4,1",R/10_carreira_painel.R
+cp.mud_criou_p,B,"p, criou 2025 menos 2017",0.0720229003260282,"","0,07",R/10_carreira_painel.R
+cp.mud_manteve,B,manteve: 2025 menos 2017 (p.p.),1.30593646684088,"","1,3",R/10_carreira_painel.R
+cp.mud_manteve_p,B,"p, manteve 2025 menos 2017",0.309987478086246,"","0,31",R/10_carreira_painel.R
+cp.dd,B,"criou menos manteve, mudança 2017-2025 (p.p.)",2.83377026477178,"","2,8",R/10_carreira_painel.R
+cp.dd_p,B,"p, criou menos manteve, mudança 2017-2025",0.223834590418812,"","0,22",R/10_carreira_painel.R
+cp.dif25,B,"criou menos manteve, 2025 (p.p.)",0.254803530227632,"","0,3",R/10_carreira_painel.R
+cp.dif25_p,B,"p de criou menos manteve, 2025",0.920034420957455,"","0,92",R/10_carreira_painel.R
+cp.criou_2017,B,trajetória criou exercício 2017 (p.p.),0.764360925921737,"","0,8",R/10_carreira_painel.R
+cp.criou_2017.p,B,"p, criou 2017",0.712191342065098,"","0,71",R/10_carreira_painel.R
+cp.manteve_2017,B,trajetória manteve exercício 2017 (p.p.),3.34332766046588,"","3,3",R/10_carreira_painel.R
+cp.manteve_2017.p,B,"p, manteve 2017",0.0576126473722364,"","0,058",R/10_carreira_painel.R
+cp.perdeu_2017,B,trajetória perdeu exercício 2017 (p.p.),0.41545333345228,"","0,4",R/10_carreira_painel.R
+cp.perdeu_2017.p,B,"p, perdeu 2017",0.91698317622824,"","0,92",R/10_carreira_painel.R
+cp.criou_2018,B,trajetória criou exercício 2018 (p.p.),1.28031704711833,"","1,3",R/10_carreira_painel.R
+cp.criou_2018.p,B,"p, criou 2018",0.317488883079833,"","0,32",R/10_carreira_painel.R
+cp.manteve_2018,B,trajetória manteve exercício 2018 (p.p.),2.91865177172548,"","2,9",R/10_carreira_painel.R
+cp.manteve_2018.p,B,"p, manteve 2018",0.1193267746996,"","0,12",R/10_carreira_painel.R
+cp.perdeu_2018,B,trajetória perdeu exercício 2018 (p.p.),4.47490837113908,"","4,5",R/10_carreira_painel.R
+cp.perdeu_2018.p,B,"p, perdeu 2018",0.240339896817386,"","0,24",R/10_carreira_painel.R
+cp.criou_2021,B,trajetória criou exercício 2021 (p.p.),0.0289191483475255,"","0,0",R/10_carreira_painel.R
+cp.criou_2021.p,B,"p, criou 2021",0.987979197425085,"","0,99",R/10_carreira_painel.R
+cp.manteve_2021,B,trajetória manteve exercício 2021 (p.p.),2.58888298455259,"","2,6",R/10_carreira_painel.R
+cp.manteve_2021.p,B,"p, manteve 2021",0.247199155255501,"","0,25",R/10_carreira_painel.R
+cp.perdeu_2021,B,trajetória perdeu exercício 2021 (p.p.),0.538958675669425,"","0,5",R/10_carreira_painel.R
+cp.perdeu_2021.p,B,"p, perdeu 2021",0.78639818010406,"","0,79",R/10_carreira_painel.R
+cp.criou_2022,B,trajetória criou exercício 2022 (p.p.),2.84034408798475,"","2,8",R/10_carreira_painel.R
+cp.criou_2022.p,B,"p, criou 2022",0.331356994518978,"","0,33",R/10_carreira_painel.R
+cp.manteve_2022,B,trajetória manteve exercício 2022 (p.p.),1.04590363000618,"","1,0",R/10_carreira_painel.R
+cp.manteve_2022.p,B,"p, manteve 2022",0.415811272031726,"","0,42",R/10_carreira_painel.R
+cp.perdeu_2022,B,trajetória perdeu exercício 2022 (p.p.),0.564769816681775,"","0,6",R/10_carreira_painel.R
+cp.perdeu_2022.p,B,"p, perdeu 2022",0.806800135268309,"","0,81",R/10_carreira_painel.R
+cp.criou_2023,B,trajetória criou exercício 2023 (p.p.),3.29654401280693,"","3,3",R/10_carreira_painel.R
+cp.criou_2023.p,B,"p, criou 2023",0.0728953026983068,"","0,073",R/10_carreira_painel.R
+cp.manteve_2023,B,trajetória manteve exercício 2023 (p.p.),3.41426873328254,"","3,4",R/10_carreira_painel.R
+cp.manteve_2023.p,B,"p, manteve 2023",0.140399728960366,"","0,14",R/10_carreira_painel.R
+cp.perdeu_2023,B,trajetória perdeu exercício 2023 (p.p.),4.75199856642072,"","4,8",R/10_carreira_painel.R
+cp.perdeu_2023.p,B,"p, perdeu 2023",0.0993117735071613,"","0,099",R/10_carreira_painel.R
+cp.criou_2025,B,trajetória criou exercício 2025 (p.p.),4.9040676575344,"","4,9",R/10_carreira_painel.R
+cp.criou_2025.p,B,"p, criou 2025",0.0673608356074074,"","0,067",R/10_carreira_painel.R
+cp.manteve_2025,B,trajetória manteve exercício 2025 (p.p.),4.64926412730677,"","4,6",R/10_carreira_painel.R
+cp.manteve_2025.p,B,"p, manteve 2025",0.00572427822729231,"","0,006",R/10_carreira_painel.R
+cp.perdeu_2025,B,trajetória perdeu exercício 2025 (p.p.),-1.40375224532355,"","-1,4",R/10_carreira_painel.R
+cp.perdeu_2025.p,B,"p, perdeu 2025",0.601649697127008,"","0,60",R/10_carreira_painel.R

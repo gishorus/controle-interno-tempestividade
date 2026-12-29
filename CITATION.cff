@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Para citar este repositório:"
+title: "A estrutura de controle interno se converte em prestação de contas tempestiva? Evidências dos municípios brasileiros — dados e código"
+abstract: >-
+  Base municipal, dados do TSE e da CNM, scripts em R e resultados do trabalho
+  de conclusão da Especialização em Auditoria e Controle Interno da
+  Universidade Estadual do Ceará.
+type: dataset
+authors:
+  - family-names: "Soares"
+    given-names: "Jeancarlos da Silva"
+    affiliation: "Universidade Estadual do Ceará"
+    orcid: "https://orcid.org/0009-0006-3594-920X"
+license: CC-BY-4.0
+license-url: "https://creativecommons.org/licenses/by/4.0/"
+keywords:
+  - controle interno
+  - prestação de contas
+  - tempestividade
+  - consórcios públicos
+  - municípios brasileiros
+  - Siconfi
+  - MUNIC
+  - replicação
+version: "1.0.0"

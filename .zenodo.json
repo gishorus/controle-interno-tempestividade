@@ -1,0 +1,36 @@
+{
+  "title": "A estrutura de controle interno se converte em prestação de contas tempestiva? Evidências dos municípios brasileiros — dados e código",
+  "upload_type": "dataset",
+  "language": "por",
+  "creators": [
+    {
+      "name": "Soares, Jeancarlos da Silva",
+      "affiliation": "Universidade Estadual do Ceará",
+      "orcid": "0009-0006-3594-920X"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Oliveira, Messias Elmiro Gomes Loiola de",
+      "type": "Supervisor",
+      "affiliation": "Universidade Estadual do Ceará"
+    }
+  ],
+  "description": "<p>Dados e código do trabalho de conclusão da Especialização em Auditoria e Controle Interno da Universidade Estadual do Ceará. O estudo examina se a homologação no prazo do RREO do 6.º bimestre, em 2024 e 2025, se associa à estrutura formal de controle interno de 5.476 municípios, à profissionalização de quem a opera, à participação em consórcios públicos e à continuidade da gestão municipal.</p><p>Contém a base municipal, os dados do TSE e da CNM, os scripts em R e as tabelas, a figura e os números do trabalho. Fontes: Siconfi, Finbra, MUNIC, Observatório de Consórcios Públicos da CNM e TSE.</p>",
+  "keywords": [
+    "controle interno",
+    "prestação de contas",
+    "tempestividade",
+    "consórcios públicos",
+    "municípios brasileiros",
+    "Siconfi",
+    "MUNIC",
+    "LRF",
+    "replicação",
+    "R"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "notes": "Código sob licença MIT; dados, tabelas e figura sob CC BY 4.0."
+}

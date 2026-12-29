@@ -1,0 +1,57 @@
+variavel,tipo,fonte,descricao
+ibge7,texto,IBGE,Código do município com sete dígitos
+ibge6,texto,IBGE,Código do município com seis dígitos (chave das listas da CNM)
+uf,texto,IBGE/MUNIC,Sigla da unidade da federação
+regiao,texto,IBGE/MUNIC,Grande região
+pop,número,IBGE/MUNIC,População estimada informada na MUNIC 2024
+faixa,texto,IBGE/MUNIC,Faixa populacional da MUNIC
+ci_lei,0/1,MUNIC MGOV09,Controle interno instituído por instrumento legal
+ci_existe,0/1,MUNIC MGOV09,Existe unidade de controle interno (qualquer forma)
+ci_autonomia,0/1,MUNIC MGOV10,Secretaria exclusiva ou setor subordinado à chefia do Executivo
+ci_pessoal,0/1,MUNIC MGOV13,Há pessoal lotado no controle interno
+ci_resp_efetivo,0/1,MUNIC MGOV15,Responsável com cargo efetivo municipal
+ci_resp_concursado_area,0/1,MUNIC MGOV15,Responsável efetivo concursado para a área
+ci_formacao,0/1,MUNIC MGOV16,Responsável formado em Contábeis, Direito, Administração ou Economia
+ci_carreira,0/1,MUNIC MGOV17,Existe carreira específica de auditor ou controlador interno
+ci_internet,0/1,MUNIC MGOV23,Informações do controle interno divulgadas na internet
+ici,0 a 7,derivada,"Índice de controle interno: soma de ci_lei, ci_autonomia, ci_pessoal, ci_resp_efetivo, ci_formacao, ci_carreira e ci_internet"
+icf,0 a 4,derivada,Subíndice formal (ci_lei + ci_autonomia + ci_pessoal + ci_internet)
+ict,0 a 4,derivada,Subíndice profissional (ci_resp_efetivo + ci_resp_concursado_area + ci_formacao + ci_carreira)
+n_cons,contagem,CNM,Consórcios ativos de que o município é membro
+n_cons_saude,contagem,CNM,Desses, os que atuam em saúde
+n_cons_gestao,contagem,CNM,"Desses, os que atuam em licitação compartilhada, projetos, tecnologia ou escola de governo"
+n_cons_multi,contagem,CNM,Desses, os multifinalitários
+consorcio,0/1,derivada,Participa de ao menos um consórcio ativo
+cons_saude,0/1,derivada,Participa de consórcio com atuação em saúde
+cons_gestao,0/1,derivada,Participa de consórcio em área de apoio à gestão
+cons_multi,0/1,derivada,Participa de consórcio multifinalitário
+rec_total,R$,Finbra 2025,Receitas realizadas exceto intraorçamentárias
+rec_corr,R$,Finbra 2025,Receitas correntes
+rec_trib,R$,Finbra 2025,Receita tributária
+rec_transf_corr,R$,Finbra 2025,Transferências correntes
+transf_vol,R$,Finbra 2025,"Transferências voluntárias: convênios da União e dos estados, correntes e de capital"
+rec_pc,R$,derivada,Receita corrente por habitante
+autonomia_fiscal,proporção,derivada,Receita tributária sobre receita corrente
+dep_transf_vol,proporção,derivada,Transferências voluntárias sobre receita total
+rec_total_24 a dep_transf_vol_24,,Finbra 2024,As mesmas variáveis fiscais medidas no exercício de 2024
+r24,0/1,Siconfi,RREO do 6.º bimestre de 2024 homologado no prazo (não homologado = 0)
+r25,0/1,Siconfi,RREO do 6.º bimestre de 2025 homologado no prazo (não homologado = 0)
+r24_atraso,dias,Siconfi,Dias entre a homologação e o vencimento em 2024 (zero quando no prazo)
+r25_atraso,dias,Siconfi,Idem para 2025
+g24,0/1,Siconfi,RGF do 3.º quadrimestre de 2024 homologado no prazo (ausente quando não enviado)
+g25,0/1,Siconfi,Idem para 2025
+g24_atraso,dias,Siconfi,Dias de atraso do RGF em 2024
+g25_atraso,dias,Siconfi,Idem para 2025
+r24_hom,0/1,derivada,O município tem RREO de 2024 registrado no Siconfi
+r25_hom,0/1,derivada,Idem para 2025
+continuidade,0/1,TSE,"O prefeito eleito em 2024 é o eleito em 2020, ou o vice que exercia o cargo"
+ocup_prefeito,0/1,TSE,O eleito em 2024 declarou ocupação de prefeito
+troca_prefeito,0/1,derivada,1 menos continuidade
+"tse_eleitos.csv: ano, uf, codigo_tse, municipio",texto,TSE,"Eleição e município, com o código do TSE"
+"tse_eleitos.csv: cargo, situacao, turno, partido, ocupacao",texto,TSE,Como constam no arquivo de candidatos
+"tse_eleitos.csv: sq_candidato, nome",texto,TSE,Número sequencial e nome do candidato no TSE
+tse_eleitos.csv: id_pessoa,inteiro,elaboração própria,Identificador da mesma pessoa entre eleições; substitui o título de eleitor
+"cnm_consorcios.csv: id, uuid, link",texto,CNM,Identificadores e endereço da ficha no Observatório
+"cnm_consorcios.csv: status, data_constituicao, area_atuacao, areas",texto,CNM,"Situação, data e áreas de atuação do consórcio"
+cnm_consorcios.csv: municipios_na_lista,inteiro,CNM,Quantidade de municípios membros na ficha
+"cnm_consorcios_municipios.csv: consorcio_id, codigo_ibge6",texto,CNM,"Vínculo entre consórcio e município, com o código do IBGE de seis dígitos"
