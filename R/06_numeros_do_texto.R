@@ -237,7 +237,7 @@ for (y in c("r24", "r25")) {
                                   ifelse(cons_gestao == 1, "gestao", "finalistico")),
                            levels = c("nenhum", "finalistico", "gestao"))]
   at <- ajusta(paste(y, "~ cons_tipo + ici +", CT(y), "+ uf"), dy)
-  ct <- avg_comparisons(at$mod, variables = list(cons_tipo = "reference"), vcov = at$V)
+  ct <- avg_comparisons(at$mod, variables = list(cons_tipo = "reference"), vcov = at$V, df = at$gl)
   A(paste0("apoio.gestao", an), "4.3", paste("consórcio de apoio à gestão em 20", an),
     pp(ct$estimate[grep("gestao", ct$contrast)]))
   A(paste0("apoio.gestao_p", an), "4.3", paste("p-valor do apoio à gestão em 20", an),
@@ -288,8 +288,8 @@ if ("troca_prefeito" %in% names(d)) {
     dy <- (if (y == "r24") dt24 else dt25)
     a <- ajusta(paste(y, "~ troca_prefeito * (", paste(itens8, collapse = " + "),
                       ") + consorcio +", CT(y), "+ uf"), dy)
-    gg <- avg_slopes(a$mod, variables = v, by = "troca_prefeito", vcov = a$V)
-    hh <- avg_slopes(a$mod, variables = v, by = "troca_prefeito", vcov = a$V, hypothesis = "b2 = b1")
+    gg <- avg_slopes(a$mod, variables = v, by = "troca_prefeito", vcov = a$V, df = a$gl)
+    hh <- avg_slopes(a$mod, variables = v, by = "troca_prefeito", vcov = a$V, df = a$gl, hypothesis = "b2 = b1")
     A(paste0("grupo.", tag, "_cont"), "4.5", paste(v, "onde o prefeito permaneceu"),
       pp(gg$estimate[1]))
     A(paste0("grupo.", tag, "_cont_p"), "4.5", paste("p de", v, "com continuidade"), gg$p.value[1], 3)
@@ -312,7 +312,7 @@ if ("troca_prefeito" %in% names(d)) {
   A("emp.obs", "4.5", "município-anos no modelo empilhado da troca", nrow(lt), 0)
   lg <- glm(as.formula(f_tr), family = binomial("logit"), data = lt)
   Vt <- vcovCL(lg, cluster = ~uf, type = "HC1")
-  h <- avg_slopes(lg, variables = "troca", by = "ano", vcov = Vt, hypothesis = "b2 = b1")
+  h <- avg_slopes(lg, variables = "troca", by = "ano", vcov = Vt, df = uniqueN(lt$uf) - 1, hypothesis = "b2 = b1")
   A("emp.dif", "4.5", "diferença do efeito da troca entre 2025 e 2024", pp(h$estimate))
   A("emp.dif_lo", "4.5", "limite inferior do IC de 95% dessa diferença", pp(h$conf.low))
   A("emp.dif_hi", "4.5", "limite superior do IC de 95% dessa diferença", pp(h$conf.high))
@@ -414,7 +414,7 @@ A("univ.r24_pct", "1", "proporção dos municípios obrigados que homologou no p
 dy <- copy(d); dy[, ici_f := factor(ici)]
 a2b <- ajusta(paste("r25 ~ ici_f + consorcio +", CT("r25"), "+ uf"), dy)
 pr <- avg_predictions(a2b$mod, variables = list(ici_f = levels(dy$ici_f)), by = "ici_f",
-                      vcov = a2b$V, type = "response")
+                      vcov = a2b$V, df = a2b$gl, type = "response")
 setDT(pr); pr[, k := as.integer(as.character(ici_f))]
 A("prev.ici0_25", "4.2", "probabilidade prevista em 2025 do grupo sem nenhum item",
   pp(pr[k == 0, estimate]))
@@ -434,7 +434,7 @@ f_e8 <- paste("y ~ ano * (", paste(c(itens8, "consorcio", "lpop", "lrec", "aut",
 me8 <- glm(as.formula(f_e8), family = binomial("logit"), data = lg8)
 Ve8 <- vcovCL(me8, cluster = ~uf, type = "HC1")
 dif_item <- function(v) {
-  h <- avg_slopes(me8, variables = v, by = "ano", vcov = Ve8, hypothesis = "b2 = b1")
+  h <- avg_slopes(me8, variables = v, by = "ano", vcov = Ve8, df = uniqueN(lg8$uf) - 1, hypothesis = "b2 = b1")
   c(est = 100 * h$estimate, p = h$p.value)
 }
 dc <- dif_item("ci_carreira"); dl <- dif_item("ci_lei")

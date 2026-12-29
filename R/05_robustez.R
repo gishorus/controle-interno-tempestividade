@@ -52,10 +52,10 @@ out("\n2. Modelo empilhado (", nrow(long), " município-anos; ", uniqueN(long$ib
     " municípios), todas as variáveis interagidas com o ano; erro agrupado por UF")
 # Logit: diferença de efeitos marginais médios entre os anos
 lg <- glm(as.formula(f_emp), family = binomial("logit"), data = long)
-Vl <- vcovCL(lg, cluster = ~uf, type = "HC1")
+Vl <- vcovCL(lg, cluster = ~uf, type = "HC1"); gl <- uniqueN(long$uf) - 1
 for (v in c("ci_lei", "ci_carreira", "ci_resp_efetivo", "consorcio")) {
-  s <- avg_slopes(lg, variables = v, by = "ano", vcov = Vl)
-  h <- avg_slopes(lg, variables = v, by = "ano", vcov = Vl, hypothesis = "b2 = b1")
+  s <- avg_slopes(lg, variables = v, by = "ano", vcov = Vl, df = gl)
+  h <- avg_slopes(lg, variables = v, by = "ano", vcov = Vl, df = gl, hypothesis = "b2 = b1")
   out(sprintf("  Logit %-16s 2024 = %.1f; 2025 = %.1f; diferença = %.1f p.p. (EP %.1f; p = %.3f)",
               v, 100 * s$estimate[1], 100 * s$estimate[2], 100 * h$estimate, 100 * h$std.error, h$p.value))
 }
@@ -107,7 +107,7 @@ for (cs in list(c("r24", "ci_lei"), c("r25", "ci_carreira"), c("r24", "ci_carrei
   g <- glm(as.formula(f_it8(y)), family = binomial, data = dy)
   for (tp in c("HC3", "cluster")) {
     V <- if (tp == "HC3") vcovHC(g, type = "HC3") else vcovCL(g, cluster = ~uf, type = "HC1")
-    s <- avg_slopes(g, variables = v, vcov = V)
+    s <- avg_slopes(g, variables = v, vcov = V, df = if (tp == "cluster") uniqueN(dy$uf) - 1 else Inf)
     out(sprintf("  Logit %s %-12s AME %.2f, EP %s = %.2f, p = %.3f", y, v, 100 * s$estimate, tp, 100 * s$std.error, s$p.value))
   }
 }
@@ -173,9 +173,9 @@ if ("troca_prefeito" %in% names(d)) {
   out("\n7. Troca de prefeito no modelo empilhado (", nrow(lt), " município-anos; ",
       uniqueN(lt$ibge7), " municípios)")
   lg_tr <- glm(as.formula(f_tr), family = binomial("logit"), data = lt)
-  V_tr <- vcovCL(lg_tr, cluster = ~uf, type = "HC1")
-  s_tr <- avg_slopes(lg_tr, variables = "troca", by = "ano", vcov = V_tr)
-  h_tr <- avg_slopes(lg_tr, variables = "troca", by = "ano", vcov = V_tr, hypothesis = "b2 = b1")
+  V_tr <- vcovCL(lg_tr, cluster = ~uf, type = "HC1"); gl_tr <- uniqueN(lt$uf) - 1
+  s_tr <- avg_slopes(lg_tr, variables = "troca", by = "ano", vcov = V_tr, df = gl_tr)
+  h_tr <- avg_slopes(lg_tr, variables = "troca", by = "ano", vcov = V_tr, df = gl_tr, hypothesis = "b2 = b1")
   out(sprintf("  Logit troca: 2024 = %.1f (p = %.3f); 2025 = %.1f (p = %.3f)",
               100 * s_tr$estimate[1], s_tr$p.value[1], 100 * s_tr$estimate[2], s_tr$p.value[2]))
   out(sprintf("  Diferença (2025 - 2024) = %.1f p.p. (EP %.1f; IC95%% [%.1f; %.1f]; p = %.3f)",

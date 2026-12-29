@@ -8,19 +8,19 @@ res <- list()
 for (y in c("r24", "r25")) {
   dd <- amostra(y)
   a <- ajusta(paste(y, "~ ic_formal + ic_prof + consorcio +", CT(y), "+ uf"), dd)
-  h <- avg_slopes(a$mod, variables = c("ic_formal", "ic_prof"), vcov = a$V, hypothesis = "b2 = b1")
+  h <- avg_slopes(a$mod, variables = c("ic_formal", "ic_prof"), vcov = a$V, df = a$gl, hypothesis = "b2 = b1")
   res[[paste0("sub_", y)]] <- c(est = 100 * h$estimate, se = 100 * h$std.error, p = h$p.value)
   a8 <- ajusta(paste(y, "~", paste(c(itens8, "consorcio"), collapse = " + "), "+", CT(y), "+ uf"), dd)
-  s8 <- avg_slopes(a8$mod, variables = c(itens8), vcov = a8$V)
+  s8 <- avg_slopes(a8$mod, variables = c(itens8), vcov = a8$V, df = a8$gl)
   # carreira contra a média dos quatro itens formais
   ord <- s8$term; w <- ifelse(ord == "ci_carreira", 1, ifelse(ord %in% d_formal, -1/4, 0))
-  h2 <- avg_slopes(a8$mod, variables = itens8, vcov = a8$V, hypothesis = matrix(w, ncol = 1))
+  h2 <- avg_slopes(a8$mod, variables = itens8, vcov = a8$V, df = a8$gl, hypothesis = matrix(w, ncol = 1))
   res[[paste0("carr_formal_", y)]] <- c(est = 100 * h2$estimate, se = 100 * h2$std.error, p = h2$p.value)
   c1 <- ame(a, "consorcio")
   se <- 100 * c1$se; b <- 100 * c1$est
-  res[[paste0("cons_", y)]] <- c(est = b, se = se, mde80 = 2.8 * se,
-     ci90_lo = b - 1.645 * se, ci90_hi = b + 1.645 * se,
-     tost3_p = max(pnorm((b - 3) / se), 1 - pnorm((b + 3) / se)))
+  res[[paste0("cons_", y)]] <- c(est = b, se = se, mde80 = (qt(0.975, a$gl) + qt(0.80, a$gl)) * se,
+     ci90_lo = b - qt(0.95, a$gl) * se, ci90_hi = b + qt(0.95, a$gl) * se,
+     tost3_p = max(pt((b - 3) / se, a$gl), 1 - pt((b + 3) / se, a$gl)))
 }
 # AUC por validação cruzada (10 partes, semente fixa), risco = atraso
 auc <- function(p, yv) { r <- rank(p); n1 <- sum(yv); n0 <- length(yv) - n1; (sum(r[yv == 1]) - n1 * (n1 + 1) / 2) / (n1 * n0) }

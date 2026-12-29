@@ -8,16 +8,16 @@ Verificações de robustez
   sem Finbra 2025  N =   71; no prazo 2024 =   1.4%; 2025 =  14.1% 
   sem controle     N =    2; no prazo 2024 =   0.0%; 2025 =   0.0% 
   analisados       N = 5476; no prazo 2024 =  36.6%; 2025 =  46.4% 
-  r24 analisados       N = 5476: consórcio 3.2 (p=0.234); ICI 0.6 (p=0.345); lei 3.3 (p=0.007); carreira 1.9 (p=0.076) 
-  r24 todos com MUNIC  N = 5549: consórcio 3.3 (p=0.193); ICI 0.5 (p=0.382); lei 3.1 (p=0.010); carreira 1.9 (p=0.077) 
-  r25 analisados       N = 5476: consórcio 1.0 (p=0.776); ICI 1.3 (p=0.006); lei 2.3 (p=0.263); carreira 5.5 (p=0.000) 
-  r25 todos com MUNIC  N = 5549: consórcio 1.2 (p=0.741); ICI 1.2 (p=0.011); lei 1.9 (p=0.360); carreira 5.4 (p=0.000) 
+  r24 analisados       N = 5476: consórcio 3.2 (p=0.245); ICI 0.6 (p=0.354); lei 3.3 (p=0.012); carreira 1.9 (p=0.088) 
+  r24 todos com MUNIC  N = 5549: consórcio 3.3 (p=0.204); ICI 0.5 (p=0.390); lei 3.1 (p=0.016); carreira 1.9 (p=0.088) 
+  r25 analisados       N = 5476: consórcio 1.0 (p=0.778); ICI 1.3 (p=0.012); lei 2.3 (p=0.274); carreira 5.5 (p=0.001) 
+  r25 todos com MUNIC  N = 5549: consórcio 1.2 (p=0.744); ICI 1.2 (p=0.017); lei 1.9 (p=0.369); carreira 5.4 (p=0.001) 
 
 2. Modelo empilhado (10928 município-anos; 5464 municípios), todas as variáveis interagidas com o ano; erro agrupado por UF 
-  Logit ci_lei           2024 = 3.4; 2025 = 2.4; diferença = -1.1 p.p. (EP 2.4; p = 0.664) 
-  Logit ci_carreira      2024 = 1.6; 2025 = 5.3; diferença = 3.7 p.p. (EP 1.5; p = 0.013) 
-  Logit ci_resp_efetivo  2024 = -0.7; 2025 = -0.5; diferença = 0.3 p.p. (EP 1.5; p = 0.866) 
-  Logit consorcio        2024 = 3.5; 2025 = 1.2; diferença = -2.2 p.p. (EP 2.6; p = 0.391) 
+  Logit ci_lei           2024 = 3.4; 2025 = 2.4; diferença = -1.1 p.p. (EP 2.4; p = 0.667) 
+  Logit ci_carreira      2024 = 1.6; 2025 = 5.3; diferença = 3.7 p.p. (EP 1.5; p = 0.020) 
+  Logit ci_resp_efetivo  2024 = -0.7; 2025 = -0.5; diferença = 0.3 p.p. (EP 1.5; p = 0.867) 
+  Logit consorcio        2024 = 3.5; 2025 = 1.2; diferença = -2.2 p.p. (EP 2.6; p = 0.399) 
   MPL  ci_lei           interação ano 2025 × item = -1.0 p.p. (EP agrupado 2.3; p WCB = 0.723) 
   MPL  ci_carreira      interação ano 2025 × item = 3.7 p.p. (EP agrupado 1.3; p WCB = 0.017) 
   Wald conjunto (logit), oito interações item × ano: chi2(8) = 11.24, p = 0.189; F(8, 25) = 1.40, p = 0.243 
@@ -25,51 +25,51 @@ Verificações de robustez
 3. Teste conjunto dos oito itens e correção de Holm (logit, erro agrupado por UF) 
   r24: Wald chi2(8) = 15.1, p = 0.058; F(8, 25) = 1.88, p = 0.11; razão de verossimilhança chi2(8) = 7.2, p = 0.52 
                       term   ame      p p_holm p_bonf
-1:            ci_autonomia -0.99 0.5306 1.0000 1.0000
-2:             ci_carreira  1.61 0.1383 0.9683 1.0000
-3:             ci_formacao  0.29 0.8181 1.0000 1.0000
-4:             ci_internet  1.48 0.3566 1.0000 1.0000
-5:                  ci_lei  3.42 0.0082 0.0652 0.0652
-6:              ci_pessoal -3.14 0.1626 0.9754 1.0000
-7: ci_resp_concursado_area  0.02 0.9944 1.0000 1.0000
-8:         ci_resp_efetivo -0.72 0.6101 1.0000 1.0000 
+1:            ci_autonomia -0.99 0.5363 1.0000 1.0000
+2:             ci_carreira  1.61 0.1508 1.0000 1.0000
+3:             ci_formacao  0.29 0.8199 1.0000 1.0000
+4:             ci_internet  1.48 0.3654 1.0000 1.0000
+5:                  ci_lei  3.42 0.0139 0.1112 0.1112
+6:              ci_pessoal -3.14 0.1748 1.0000 1.0000
+7: ci_resp_concursado_area  0.02 0.9945 1.0000 1.0000
+8:         ci_resp_efetivo -0.72 0.6145 1.0000 1.0000 
   r25: Wald chi2(8) = 53.0, p = 1.1e-08; F(8, 25) = 6.63, p = 0.00012; razão de verossimilhança chi2(8) = 16.9, p = 0.031 
                       term   ame      p p_holm p_bonf
-1:            ci_autonomia  0.38 0.8303  1e+00  1e+00
-2:             ci_carreira  5.16 0.0001  6e-04  6e-04
-3:             ci_formacao  1.41 0.1888  1e+00  1e+00
-4:             ci_internet  0.55 0.5739  1e+00  1e+00
-5:                  ci_lei  2.44 0.2345  1e+00  1e+00
-6:              ci_pessoal -0.83 0.7632  1e+00  1e+00
-7: ci_resp_concursado_area -1.80 0.2569  1e+00  1e+00
-8:         ci_resp_efetivo -0.45 0.7931  1e+00  1e+00 
+1:            ci_autonomia  0.38 0.8321 1.0000 1.0000
+2:             ci_carreira  5.16 0.0006 0.0045 0.0045
+3:             ci_formacao  1.41 0.2007 1.0000 1.0000
+4:             ci_internet  0.55 0.5789 1.0000 1.0000
+5:                  ci_lei  2.44 0.2457 1.0000 1.0000
+6:              ci_pessoal -0.83 0.7657 1.0000 1.0000
+7: ci_resp_concursado_area -1.80 0.2676 1.0000 1.0000
+8:         ci_resp_efetivo -0.45 0.7952 1.0000 1.0000 
   Holm sobre os 16 testes (8 itens × 2 anos): 
    ano        term      p p_holm16
-1: r25 ci_carreira 0.0001   0.0012
-2: r24      ci_lei 0.0082   0.1223
-3: r24 ci_carreira 0.1383   1.0000
-4: r24  ci_pessoal 0.1626   1.0000 
+1: r25 ci_carreira 0.0006   0.0090
+2: r24      ci_lei 0.0139   0.2085
+3: r24 ci_carreira 0.1508   1.0000
+4: r24  ci_pessoal 0.1748   1.0000 
 
 4. Erros-padrão: clássico, HC1, HC3 e agrupado por UF 
   MPL   r24 ci_lei       coef 3.23 | EP classico 1.91, HC1 1.81, HC3 1.81, cluster 1.18 | t 1.69 / 1.79 / 1.78 / 2.73 
   Logit r24 ci_lei       AME 3.42, EP HC3 = 1.88, p = 0.069 
-  Logit r24 ci_lei       AME 3.42, EP cluster = 1.29, p = 0.008 
+  Logit r24 ci_lei       AME 3.42, EP cluster = 1.29, p = 0.014 
   MPL   r25 ci_carreira  coef 5.11 | EP classico 1.47, HC1 1.47, HC3 1.47, cluster 1.25 | t 3.46 / 3.48 / 3.47 / 4.07 
   Logit r25 ci_carreira  AME 5.16, EP HC3 = 1.48, p = 0.000 
-  Logit r25 ci_carreira  AME 5.16, EP cluster = 1.31, p = 0.000 
+  Logit r25 ci_carreira  AME 5.16, EP cluster = 1.31, p = 0.001 
   MPL   r24 ci_carreira  coef 1.55 | EP classico 1.46, HC1 1.47, HC3 1.47, cluster 1.08 | t 1.06 / 1.05 / 1.05 / 1.44 
   Logit r24 ci_carreira  AME 1.61, EP HC3 = 1.48, p = 0.278 
-  Logit r24 ci_carreira  AME 1.61, EP cluster = 1.08, p = 0.138 
+  Logit r24 ci_carreira  AME 1.61, EP cluster = 1.08, p = 0.151 
   MPL   r25 ci_lei       coef 2.36 | EP classico 1.93, HC1 1.91, HC3 1.92, cluster 2.04 | t 1.23 / 1.24 / 1.23 / 1.16 
   Logit r25 ci_lei       AME 2.44, EP HC3 = 1.93, p = 0.205 
-  Logit r25 ci_lei       AME 2.44, EP cluster = 2.06, p = 0.235 
+  Logit r25 ci_lei       AME 2.44, EP cluster = 2.06, p = 0.246 
   r24 ci_lei: soma dos quadrados dos escores por UF / soma dos escores individuais ao quadrado = 0.41 (< 1 indica correlação intra-UF negativa dos escores) 
 
 5. Sensibilidade à winsorização (logit completo; Tabelas 5 e 6) 
-  inferior  r24 N = 5464: consórcio 3.4 (p=0.180); ICI 0.43 (p=0.483); lei 3.4 (p=0.009); carreira 1.6 (p=0.144) 
-  inferior  r25 N = 5476: consórcio 1.1 (p=0.738); ICI 1.18 (p=0.011); lei 2.5 (p=0.233); carreira 5.2 (p=0.000) 
-  nenhuma   r24 N = 5464: consórcio 3.4 (p=0.184); ICI 0.43 (p=0.483); lei 3.5 (p=0.008); carreira 1.6 (p=0.147) 
-  nenhuma   r25 N = 5476: consórcio 1.1 (p=0.734); ICI 1.17 (p=0.013); lei 2.5 (p=0.231); carreira 5.1 (p=0.000) 
+  inferior  r24 N = 5464: consórcio 3.4 (p=0.192); ICI 0.43 (p=0.489); lei 3.4 (p=0.014); carreira 1.6 (p=0.156) 
+  inferior  r25 N = 5476: consórcio 1.1 (p=0.741); ICI 1.18 (p=0.018); lei 2.5 (p=0.244); carreira 5.2 (p=0.001) 
+  nenhuma   r24 N = 5464: consórcio 3.4 (p=0.196); ICI 0.43 (p=0.489); lei 3.5 (p=0.014); carreira 1.6 (p=0.160) 
+  nenhuma   r25 N = 5476: consórcio 1.1 (p=0.737); ICI 1.17 (p=0.020); lei 2.5 (p=0.243); carreira 5.1 (p=0.001) 
   Municípios alterados pela winsorização (por cauda, rec_pc 2025): 55 abaixo; 55 acima 
 
 6. Diagnósticos do modelo completo 
@@ -86,6 +86,6 @@ Medianas e intervalo interquartil (base analisada):
   n_cons             média 2.35; mediana 2.00; Q1 1.00; Q3 3.00 
 
 7. Troca de prefeito no modelo empilhado (10906 município-anos; 5453 municípios) 
-  Logit troca: 2024 = -4.5 (p = 0.005); 2025 = 0.2 (p = 0.834) 
-  Diferença (2025 - 2024) = 4.7 p.p. (EP 1.8; IC95% [1.1; 8.3]; p = 0.010) 
+  Logit troca: 2024 = -4.5 (p = 0.009); 2025 = 0.2 (p = 0.836) 
+  Diferença (2025 - 2024) = 4.7 p.p. (EP 1.8; IC95% [0.9; 8.5]; p = 0.016) 
   MPL ano2025:troca = 4.7 p.p. (EP agrupado 1.8; p WCB = 0.011) 

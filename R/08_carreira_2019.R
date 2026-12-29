@@ -28,7 +28,7 @@ for (y in c("r24", "r25")) {
   # trajetória: só em 2019 / só em 2024 / nas duas (referência: nenhuma)
   dd[, traj := factor(fifelse(carr19 == 1 & ci_carreira == 1, "ambas", fifelse(carr19 == 1, "so2019", fifelse(ci_carreira == 1, "so2024", "nenhuma"))), levels = c("nenhuma", "so2019", "so2024", "ambas"))]
   a2 <- ajusta(paste(y, "~ traj +", paste(c(oth, "consorcio"), collapse = " + "), "+", CT(y), "+ uf"), dd)
-  s2 <- avg_slopes(a2$mod, variables = "traj", vcov = a2$V)
+  s2 <- avg_slopes(a2$mod, variables = "traj", vcov = a2$V, df = a2$gl)
   res[[paste0("c19_", y)]] <- c(est = 100 * e1$est, se = 100 * e1$se, p = e1$p, n = nrow(dd))
   for (i in seq_len(nrow(s2))) res[[paste0("traj_", y, "_", gsub("[^a-z0-9]", "", s2$contrast[i]))]] <- c(est = 100 * s2$estimate[i], se = 100 * s2$std.error[i], p = s2$p.value[i])
 }

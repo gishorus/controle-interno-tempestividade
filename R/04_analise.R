@@ -1,6 +1,7 @@
 # Estatísticas descritivas e modelos (Tabelas 1 a 6, 8 e 10)
 # Entrada: dados/base_municipios.csv
 # Logit com efeitos fixos de UF, erros-padrão agrupados por UF e efeitos marginais médios
+# Testes e intervalos: distribuição t com G - 1 graus de liberdade (G = unidades da federação)
 
 suppressPackageStartupMessages({
   library(data.table)
@@ -64,14 +65,14 @@ ajusta <- function(f, dados, tipo = "logit") {
   mod <- if (tipo == "logit") glm(as.formula(f), family = binomial("logit"), data = dados)
          else lm(as.formula(f), data = dados)
   V <- vcovCL(mod, cluster = ~uf, type = "HC1")
-  list(mod = mod, V = V, dados = dados, tipo = tipo)
+  list(mod = mod, V = V, dados = dados, tipo = tipo, gl = uniqueN(dados$uf) - 1)
 }
 ame <- function(a, vars) {
   if (a$tipo == "lm") {
     b <- coef(a$mod)[vars]; se <- sqrt(diag(a$V))[vars]
-    return(data.table(term = vars, est = b, se = se, p = 2 * pnorm(-abs(b / se))))
+    return(data.table(term = vars, est = b, se = se, p = 2 * pt(-abs(b / se), a$gl)))
   }
-  s <- avg_slopes(a$mod, variables = vars, vcov = a$V)
+  s <- avg_slopes(a$mod, variables = vars, vcov = a$V, df = a$gl)
   data.table(term = s$term, est = s$estimate, se = s$std.error, p = s$p.value,
              lo = s$conf.low, hi = s$conf.high)
 }
@@ -335,7 +336,7 @@ f2b <- rbindlist(lapply(c("r24", "r25"), function(y) {
   dy <- amostra(y); dy[, ici_f := factor(ici)]
   a <- ajusta(paste(y, "~ ici_f + consorcio +", CT(y), "+ uf"), dy)
   pr <- avg_predictions(a$mod, variables = list(ici_f = levels(dy$ici_f)), by = "ici_f",
-                        vcov = a$V, type = "response")
+                        vcov = a$V, df = a$gl, type = "response")
   data.table(ici = as.integer(as.character(pr$ici_f)), p = pr$estimate, lo = pr$conf.low,
              hi = pr$conf.high, ano = paste("RREO", paste0("20", ano(y))), n = NA_integer_)
 }))
@@ -366,7 +367,7 @@ for (y in c("r24", "r25")) {
   dy[, cons_tipo := factor(ifelse(consorcio == 0, "nenhum", ifelse(cons_gestao == 1, "gestao", "finalistico")),
                            levels = c("nenhum", "finalistico", "gestao"))]
   a <- ajusta(paste(y, "~ cons_tipo + ici +", CT(y), "+ uf"), dy)
-  ct <- avg_comparisons(a$mod, variables = list(cons_tipo = "reference"), vcov = a$V)
+  ct <- avg_comparisons(a$mod, variables = list(cons_tipo = "reference"), vcov = a$V, df = a$gl)
   out(sprintf("Consórcio por tipo %s: %s", y, paste(sprintf("%s: %.2f (p=%.3f)", ct$contrast, 100 * ct$estimate,
       ct$p.value), collapse = "; ")))
   rob(paste("Consórcio multifinalitário", y), paste(y, "~ cons_multi + ici +", CT(y), "+ uf"), dy, c("cons_multi", "ici"))
@@ -471,8 +472,8 @@ if ("troca_prefeito" %in% names(d)) {
     specs5$ci_carreira <- specs5$ci_lei
     for (v in names(specs5)) {
       a <- ajusta(specs5[[v]], dy)
-      g <- avg_slopes(a$mod, variables = v, by = "troca_prefeito", vcov = a$V)
-      h <- avg_slopes(a$mod, variables = v, by = "troca_prefeito", vcov = a$V, hypothesis = "b2 = b1")
+      g <- avg_slopes(a$mod, variables = v, by = "troca_prefeito", vcov = a$V, df = a$gl)
+      h <- avg_slopes(a$mod, variables = v, by = "troca_prefeito", vcov = a$V, df = a$gl, hypothesis = "b2 = b1")
       t5[[y]][[v]] <- data.table(grupo = c("cont", "troca", "dif"), est = c(g$estimate, h$estimate),
                                  se = c(g$std.error, h$std.error), p = c(g$p.value, h$p.value))
       out(sprintf("  Logit %s (%s): continuidade %.2f (p=%.3f); troca %.2f (p=%.3f); diferença %.2f (p=%.3f)",
