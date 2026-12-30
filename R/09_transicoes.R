@@ -1,4 +1,4 @@
-# Troca de prefeito em três transições de mandato (posses de 2017, 2021 e 2025) (Tabela 7)
+# Troca de prefeito em três transições de mandato (posses de 2017, 2021 e 2025) (Tabela 8 e Figura 2)
 # Entrada: Siconfi, RREO do 1.º, 5.º e 6.º bimestres de 2015 a 2025; TSE, eleições de 2012 a 2024
 #
 # Equação (modelo de probabilidade linear em painel, estudo de evento):
@@ -150,7 +150,7 @@ reg <- reg[!startsWith(id, "trc.")]
 fwrite(rbind(reg, regs[, names(reg), with = FALSE]), "resultados/numeros_do_texto.csv")
 print(regs[, .(id, formatado)])
 
-# --- Tabela 7 ----------------------------------------------------
+# --- Tabela 8 ----------------------------------------------------
 num <- function(x) { s <- f1(x); sub("^-", "$-$", s) }
 est_cel <- function(n, kk) {
   r <- res[[n]][k == kk]

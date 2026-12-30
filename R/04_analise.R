@@ -1,4 +1,4 @@
-# Estatísticas descritivas e modelos (Tabelas 1 a 6, 8 e 10)
+# Estatísticas descritivas e modelos (Tabelas 1 a 7 e 10)
 # Entrada: dados/base_municipios.csv
 # Logit com efeitos fixos de UF, erros-padrão agrupados por UF e efeitos marginais médios
 # Testes e intervalos: distribuição t com G - 1 graus de liberdade (G = unidades da federação)
@@ -449,7 +449,7 @@ for (y in c("r24", "r25")) {
   }
 }
 
-# --- Tabela 8: troca de prefeito ---------------------------------------------------
+# --- Tabela 7: troca de prefeito ---------------------------------------------------
 if ("troca_prefeito" %in% names(d)) {
   out("Troca de prefeito:")
   t5 <- list(r24 = list(), r25 = list()); n5 <- list()

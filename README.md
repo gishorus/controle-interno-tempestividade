@@ -17,7 +17,7 @@ Dados e código do trabalho *A estrutura de controle interno se converte em pres
 | `dados/brutos/` | Local dos arquivos originais e [onde baixá-los](dados/brutos/LEIAME.md) |
 | `coleta/` | Coleta das fichas de consórcios no Observatório da CNM |
 | `R/` | Scripts, na ordem de execução |
-| `resultados/` | Tabelas, figura e números do trabalho |
+| `resultados/` | Tabelas, figuras e números do trabalho |
 
 ## Fontes
 
@@ -52,15 +52,16 @@ Com os arquivos originais em `dados/brutos/`, todas as etapas são executadas. S
 | Tabela 4 ● | `04_analise.R` | `tab_correlacoes.tex` |
 | Tabela 5 ● | `04_analise.R` | `tab_modelos.tex` |
 | Tabela 6 ● | `04_analise.R` | `tab_atributos.tex` |
-| Tabela 7 | `09_transicoes.R` | `tab_transicoes.tex`, `transicoes.csv` |
-| Tabela 8 ● | `04_analise.R` | `tab_troca.tex` |
+| Tabela 7 ● | `04_analise.R` | `tab_troca.tex` |
+| Tabela 8 | `09_transicoes.R` | `tab_transicoes.tex`, `transicoes.csv` |
 | Tabela 9 | `10_carreira_painel.R` | `tab_carreira_painel.tex` |
 | Tabela 10 ● | `04_analise.R` | `tab_sensibilidade.tex` |
 | Figura 1 ● | `11_figura.R` | `figura1.pdf` |
+| Figura 2 ● | `13_figura_transicoes.R` | `figura2.pdf` |
 | Verificações de robustez ● | `05_robustez.R` | `robustez.txt` |
 | Números citados no texto | `06` a `10` | `numeros_do_texto.csv` |
 | Levantamento bibliográfico ● | `12_levantamento.R` | `levantamento.csv` |
 
 ## Licença e citação
 
-Código sob [MIT](LICENSE); dados, tabelas e figura sob [CC BY 4.0](LICENSE-DADOS). Citação em [`CITATION.cff`](CITATION.cff).
+Código sob [MIT](LICENSE); dados, tabelas e figuras sob [CC BY 4.0](LICENSE-DADOS). Citação em [`CITATION.cff`](CITATION.cff).
