@@ -90,7 +90,11 @@ res <- list(todos = est(pan))
 for (E in c(2016, 2020, 2024)) res[[as.character(E)]] <- est(pan[ciclo == E])
 for (n in names(res)) { cat("\n==", n, "\n"); print(res[[n]][, .(k, est = round(est, 1), se = round(se, 1), p = round(p, 3))]) }
 cat("\nObservações por ciclo e relatório:\n"); print(dcast(pan[, .N, by = .(ciclo, k)], k ~ ciclo, value.var = "N"))
-saveRDS(list(res = res, tr = tr[, .N, by = .(ciclo, troca)]), "resultados/transicoes.rds")
+est_ic <- rbindlist(res, idcol = "eleicao")[, .(eleicao, relatorio = k, estimativa = est, ep = se,
+  ic_inf = est - qt(0.975, G - 1) * se, ic_sup = est + qt(0.975, G - 1) * se, p, n, p_pre)]
+num_cols <- c("estimativa", "ep", "ic_inf", "ic_sup", "p", "p_pre")
+est_ic[, (num_cols) := lapply(.SD, round, 6), .SDcols = num_cols]
+fwrite(est_ic, "resultados/transicoes.csv")
 
 # --- Codificação alternativa: ausente do arquivo conta como fora do prazo ---------
 # (regra do corte transversal; só nos ciclos de 2020 e 2024, quando todos os

@@ -6,6 +6,8 @@ resultados/*
 !resultados/figura1.pdf
 !resultados/robustez.txt
 !resultados/numeros_do_texto.csv
+!resultados/levantamento.csv
+!resultados/transicoes.csv
 .Rhistory
 .RData
 .Rproj.user/
